@@ -53,3 +53,29 @@ print("DNA (1–60):", dna[:60], "…")
 ```text
 DNA (1–60): CCTCAGTAACCGAACTGATAACGAAGTCAAGCCGAAACGTGCTAGGACATGACTTCGGCA …
 ```
+## 3.2 Compute Base Composition
+```python
+from Bio.Seq import Seq
+import random
+from collections import Counter
+import pandas as pd
+
+# Generate the DNA
+bases = ["A", "C", "G", "T"]
+dna = Seq("".join(random.choices(bases, k=300)))
+
+# Count each base
+counts = Counter(dna)
+total = sum(counts.values())
+
+# Build a DataFrame of counts and percentages
+comp = {
+    base: {"Count": cnt, "Percentage": cnt/total*100}
+    for base, cnt in counts.items()
+}
+df_comp = pd.DataFrame.from_dict(comp, orient="index")
+df_comp
+
+```
+### Output:
+![image](https://github.com/user-attachments/assets/bf6456d8-3768-4084-90f5-6b032569c337)
