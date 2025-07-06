@@ -32,8 +32,6 @@ We’ll work with a **synthetic DNA sequence** of 300 bp. This ensures everyone 
 
 ## 3. Hands-On Code
 
-> **Tip:** Paste each of these into a Jupyter cell and run with **Shift + Enter**.
-
 ### 3.1 Generate a Random DNA Sequence
 ```python
 from Bio.Seq import Seq
@@ -87,10 +85,47 @@ rna = dna.transcribe()
 print("RNA (1–60):", rna[:60], "…")
 
 ```
+**What happens:**
+All T bases are replaced with U, mimicking mRNA.
 ### Output:
 ```text
 RNA (1–60): GCAGCUCUCGUGACUCAACCAUCGUGCAUGGCUGAUGAGGAUCUCGUUUUCCCGUGUUGG …
 
 ```
+## 3.4 Translation (DNA → Protein)
+```python
+# Translate DNA into Protein (stop at first stop codon)
+protein = dna.translate(to_stop=True)
+print("Protein (1–30):", protein[:30], "…")
+print("Protein length:", len(protein), "amino acids")
+
+```
 **What happens:**
-All T bases are replaced with U, mimicking mRNA.
+The sequence is read in codons (3 nt → 1 aa) until a stop codon is encountered.
+
+###  Output:
+```text
+Protein (1–30): AALVTQPSCMADEDLVFPCWVSWGSFAP …
+Protein length: 28 amino acids
+```
+#### 4. Interpretation & Discussion
+
+- **Base composition:** GC content (`C + G`) influences DNA stability and sequencing bias.  
+- **RNA sequence:** Shows how transcription swaps `T` → `U`.  
+- **Protein:** The length (`len(protein)`) tells you how many amino acids are encoded before a stop codon; unusual amino acids or premature stops can indicate frameshifts or sequencing errors.  
+
+#### 5. Exercises
+
+1. **Vary the sequence length** (e.g. 500 bp, 1000 bp) and observe how percentages stabilise.  
+2. **Inject a known motif** (e.g. `TATAAT`) at positions 50 – 55, then search for it in the DNA and RNA.  
+3. **Translate without `to_stop`** to see internal stop codons.  
+
+```python
+dna.translate()
+
+```
+### Output:
+```text
+Seq('AALVTQPSCMADEDLVFPCWVSWGSFAP*TGPPSLRWCSRIWSAQIATVEN*VM...SST')
+```
+4. Load a real gene from UniProt or NCBI and compare its composition to your synthetic example.
