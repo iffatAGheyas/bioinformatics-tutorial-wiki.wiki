@@ -79,3 +79,18 @@ df_comp
 ```
 ### Output:
 ![image](https://github.com/user-attachments/assets/bf6456d8-3768-4084-90f5-6b032569c337)
+
+## 3.3 Transcription (DNA → RNA)
+```python
+# Transcribe DNA into RNA
+rna = dna.transcribe()
+print("RNA (1–60):", rna[:60], "…")
+
+```
+### Output:
+```text
+RNA (1–60): GCAGCUCUCGUGACUCAACCAUCGUGCAUGGCUGAUGAGGAUCUCGUUUUCCCGUGUUGG …
+
+```
+**What happens:**
+All T bases are replaced with U, mimicking mRNA.
