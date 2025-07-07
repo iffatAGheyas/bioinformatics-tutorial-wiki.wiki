@@ -139,3 +139,10 @@ aligns = pairwise2.align.globalds(prot1, prot2, blosum62, -10, -0.5)
 print(pairwise2.format_alignment(*aligns[0]))
 
 ```
+#### Parameter Tuning
+
+- Experiment with different gap‐open and gap‐extend penalties (e.g. `-2, -0.1` vs `-0.5, -0.05`) and observe effects on alignment and score.
+
+#### Real Sequences
+
+- Fetch two homologous gene sequences from NCBI Entrez (via Biopython’s `Entrez.efetch`) and align them globally and locally.
