@@ -72,6 +72,7 @@ for aln in local_aligns[:2]:
 ### Output:
 ![image](https://github.com/user-attachments/assets/08f30e01-2df7-448b-9129-ef1a705e05ef)
 
+
 ## 3.4 Summarize Alignment Scores
 ```python
 import pandas as pd
@@ -154,3 +155,5 @@ RSIDR
 #### Real Sequences
 
 - Fetch two homologous gene sequences from NCBI Entrez (via Biopython’s `Entrez.efetch`) and align them globally and locally.
+
+_End of Module 2.1_
