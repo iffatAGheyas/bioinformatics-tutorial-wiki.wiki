@@ -88,14 +88,14 @@ df_scores
 ### Output:
 ![image](https://github.com/user-attachments/assets/c8c30a4d-fe49-47ba-83bb-cc7a51c8606c)
 
-#### 4. Interpretation & Discussion
+## 4. Interpretation & Discussion
 
 - **Global alignment** will align the entire length of both sequences, introducing gaps to maximize overall similarity.  
 - **Local alignment** finds the highest-scoring matching region; extra flanking regions are omitted.  
 - **Interpretation of scores:** Higher positive scores indicate better similarity under your chosen scoring scheme.  
 - **Parameter effects:** Changing mismatch penalties or gap costs will alter the alignments—steeper gap-open penalties discourage gaps, for example.  
 
-#### 5. Exercises
+## 5. Exercises
 
 **Percent Identity**  
 Compute the percentage of identical positions in a global alignment:
