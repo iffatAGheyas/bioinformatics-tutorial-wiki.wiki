@@ -139,6 +139,14 @@ aligns = pairwise2.align.globalds(prot1, prot2, blosum62, -10, -0.5)
 print(pairwise2.format_alignment(*aligns[0]))
 
 ```
+**Output:**
+```text
+--MRT
+  ...
+RSIDR
+  Score=-12.5
+```
+
 #### Parameter Tuning
 
 - Experiment with different gap‐open and gap‐extend penalties (e.g. `-2, -0.1` vs `-0.5, -0.05`) and observe effects on alignment and score.
