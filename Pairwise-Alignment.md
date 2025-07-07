@@ -111,3 +111,31 @@ print(f"Percent identity: {pid:.1f}%")
 ```text
 Percent identity: 70.0%
 ```
+**Protein Alignment**
+
+Translate your DNA sequences to protein and run a protein‐level global alignment using BLOSUM62:
+```python
+from Bio import SeqIO, pairwise2
+from Bio.Seq import Seq
+from Bio.Align import substitution_matrices
+
+# 0) Read in your toy.fasta
+records = list(SeqIO.parse("toy.fasta", "fasta"))
+# pull out raw sequence strings for your two records:
+seq1 = str(records[0].seq)
+seq2 = str(records[1].seq)
+
+# 1) Translate to protein, stopping at first stop codon
+prot1 = Seq(seq1).translate(to_stop=True)
+prot2 = Seq(seq2).translate(to_stop=True)
+
+# 2) Load BLOSUM62
+blosum62 = substitution_matrices.load("BLOSUM62")
+
+# 3) Align with gap penalties
+aligns = pairwise2.align.globalds(prot1, prot2, blosum62, -10, -0.5)
+
+# 4) Print best alignment
+print(pairwise2.format_alignment(*aligns[0]))
+
+```
