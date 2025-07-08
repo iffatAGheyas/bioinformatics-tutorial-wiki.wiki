@@ -129,3 +129,5 @@ dna.translate()
 Seq('AALVTQPSCMADEDLVFPCWVSWGSFAP*TGPPSLRWCSRIWSAQIATVEN*VM...SST')
 ```
 4. Load a real gene from UniProt or NCBI and compare its composition to your synthetic example.
+
+![image](https://github.com/user-attachments/assets/857368b6-4339-4adc-b445-e9ad2dafcb90)
