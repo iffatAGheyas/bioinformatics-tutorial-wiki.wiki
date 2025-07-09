@@ -308,4 +308,30 @@ hmmbuild profile.hmm msa_aligned.fasta
 # 1    msa_aligned  3     19    19    3.00      2.597
 # CPU time: 0.00u 0.00s 00:00:00.00 Elapsed: 00:00:00.01
 ```
+Here you see that HMMER read your 3-sequence alignment of length 19 and built a profile HMM in `profile.hmm`.
 
+## D. Search Your Targets
+```bash
+hmmsearch --tblout hits.tbl profile.hmm target_sequences.fasta
+
+```
+This runs your HMM against each sequence in target_sequences.fasta and writes a simple table to hits.tbl.
+
+## E. View the Hits Table
+```bash
+cat hits.tbl
+
+```
+### Sample hits.tbl
+```nginx
+# target name  accession  query name  accession  E-value    score   bias  E-value   score   bias  exp   N  ...  
+myTarget1      -          msa_aligned -          1.1e-19    57.0    2.7   1.2e-19   56.9    2.7    1.0   1  ...
+myTarget2      -          msa_aligned -          7.7e-15    41.6    5.7   1.0e-14   41.2    5.7    1.2   1  ...
+# Program:     hmmsearch
+# Version:     3.4 (Aug 2023)
+# Query file:  profile.hmm
+# Target file: target_sequences.fasta
+# Date:        Wed Jul 9 17:45:31 2025
+
+```
+Both targets passed HMMER’s default reporting thresholds.
