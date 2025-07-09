@@ -335,3 +335,16 @@ myTarget2      -          msa_aligned -          7.7e-15    41.6    5.7   1.0e-1
 
 ```
 Both targets passed HMMER’s default reporting thresholds.
+
+## F. Interpreting the Results
+
+- **target name:** Your sequence IDs (e.g. `myTarget1`, `myTarget2`).  
+- **E-value (full sequence):** Estimated number of false positives (lower = more significant).  
+- **score (full sequence):** Bit-score; higher means a better overall match.  
+- **bias:** Composition bias correction term (keep this low).  
+- **best domain stats:** E-value/score/bias for the single highest-scoring domain.  
+- **exp:** Expected number of domains in a random model.  
+- **N:** Number of domains reported.  
+- The remaining columns report how the alignment spans match/insert/delete states.  
+
+In this example, `myTarget1` (E=1.1 × 10⁻¹⁹, score=57.0) is the strongest hit, followed by `myTarget2` (E=7.7 × 10⁻¹⁵, score=41.6).  
