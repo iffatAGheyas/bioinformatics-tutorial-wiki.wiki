@@ -367,3 +367,129 @@ Reports percentage of complete, fragmented, and missing orthologs.
 ```text
 ::contentReference[oaicite:0]{index=0}
 ```
+## 3.1.6 Popular Tools – SPAdes, Velvet (short reads); Canu, Flye (long reads)
+
+Below are four widely used assemblers—two optimized for short Illumina reads, two for long‐read data.
+
+---
+
+### SPAdes (Short Reads)
+
+**Description:**  
+SPAdes implements a multi‐k de Bruijn‐graph approach with built-in error correction and careful bubble/tip handling, yielding high‐quality bacterial and small‐eukaryote assemblies.
+
+**Installation (Ubuntu/WSL):**  
+```bash
+sudo apt update
+sudo apt install -y spades
+```
+### Usage Example
+
+```bash
+spades.py \
+  -1 reads_R1.fastq \
+  -2 reads_R2.fastq \
+  --careful \
+  -o spades_out/
+
+```
+
+#### Pros & Cons (SPAdes)
+
+- ✔️ Excellent single-cell & metagenome performance  
+- ✔️ Automated error correction  
+- ❌ Moderate RAM use (tens of GB)  
+- ❌ Slower on very large genomes  
+
+---
+
+### Velvet (Short Reads)
+
+**Description:**  
+Velvet constructs a single-k de Bruijn graph, then applies tour-de-force graph cleanup (tour bus, error removal) to produce contigs efficiently.
+
+**Installation (Ubuntu/WSL):**  
+⬇️
+```bash
+# Example install via package manager:
+sudo apt update
+sudo apt install velvet
+```
+### Usage Example:
+```bash
+velveth velvet_k31 31 -fastq -shortPaired reads_R1.fastq reads_R2.fastq
+velvetg velvet_k31 -exp_cov auto -cov_cutoff auto
+
+```
+#### Pros & Cons (Velvet)
+
+- ✔️ Very fast and low-memory  
+- ✔️ Transparent parameter settings (`k`, coverage)  
+- ❌ Single-k can miss some repeat resolution  
+- ❌ Manual tuning of `-exp_cov` / `-cov_cutoff` often needed  
+
+---
+
+### Canu (Long Reads)
+
+**Description:**  
+Canu is an OLC assembler tailored for noisy long reads (PacBio, ONT). It adaptively filters k-mers, corrects reads, and then builds contigs via overlap detection.
+
+**Installation (Ubuntu/WSL):**  
+⬇️
+```bash
+# Example installation via package manager
+sudo apt update
+sudo apt install canu
+```
+### Usage Example:
+```bash
+canu \
+  -p ecoli -d canu_out \
+  genomeSize=4.7m \
+  -pacbio-raw long_reads.fastq
+
+```
+#### Pros & Cons (Canu)
+
+- ✔️ Excellent consensus accuracy after polishing  
+- ✔️ Handles very long reads > 100 kb  
+- ❌ High CPU & disk I/O requirements  
+- ❌ Long runtimes on large genomes  
+
+---
+
+### Flye (Long Reads)
+
+**Description:**  
+Flye uses a repeat graph approach to assemble long reads with minimal pre-processing. It’s fast, memory-efficient, and includes polishing.
+
+**Installation (pip in bioenv):**  
+⬇️
+```bash
+# Activate your bioenv environment, then:
+pip install flye
+```
+### Usage Example:
+```bash
+flye \
+  --nano-raw long_reads.fastq \
+  --genome-size 4.7m \
+  --out-dir flye_out \
+  --threads 8
+```
+#### Pros & Cons (Flye)
+
+- ✔️ Rapid assembly (minutes to hours)  
+- ✔️ Low memory footprint  
+- ❌ Performance degrades on ultra-high coverage  
+- ❌ Polishing steps still recommended  
+
+---
+
+✅ **Section 3.1.6 complete:** “Popular Tools – SPAdes, Velvet (short reads); Canu, Flye (long reads)”
+
+```text
+::contentReference[oaicite:0]{index=0}
+
+```
