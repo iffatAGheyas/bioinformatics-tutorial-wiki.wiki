@@ -15,8 +15,9 @@ A **motif** is a short, biologically meaningful sequence pattern (e.g. an enzyme
 
 - We derive a **Position-Frequency Matrix (PFM)** that counts how often each residue appears at each column.  
 - We convert the PFM into a **Position-Specific Scoring Matrix (PSSM/PWM)** of log-odds scores:  
-  \[ \text{PSSM}_{i,a} = \log_2 \frac{f_{i,a}}{p_a} \]  
-  where \(f_{i,a}\) is the frequency of amino acid \(a\) at position \(i\), and \(p_a\) its background probability (e.g. \(1/20\)).  
+  
+![image](https://github.com/user-attachments/assets/1c7f3150-a4e0-499a-b4b8-a726dd6e9514)
+
 - Sliding the PSSM over a longer “target” sequence lets us score every window for how well it matches the motif.
 
 ### 1.2 Profile Hidden Markov Models (HMMs)  
