@@ -227,3 +227,143 @@ Each implements its own heuristics for error correction, k-mer counting, graph s
 ---
 
 ✅ **Section 3.1.3 complete:** “k-mer & de Bruijn Graphs – constructing and traversing the graph for assembly”  
+
+---
+## 3.1.4 Overlap–Layout–Consensus (OLC) – Classic Assembly via Read Overlap Detection
+
+### What Is OLC?
+The **Overlap–Layout–Consensus** paradigm reconstructs a genome by:
+1. **Overlap**: finding all significant pairwise overlaps between reads  
+2. **Layout**: arranging reads into a layout graph based on those overlaps  
+3. **Consensus**: deriving the final sequence by resolving disagreements among overlapping reads  
+
+---
+
+### 1. Overlap
+- Perform an all-vs-all comparison of reads (e.g., with suffix arrays, minimizers, or seed-and-extend)  
+- Identify high-confidence overlaps above a length/identity threshold  
+- Record overlaps as edges between read nodes
+
+### 2. Layout
+- Build a directed **overlap graph** where nodes = reads and edges = overlaps  
+- Simplify the graph by removing transitive overlaps and spurious edges  
+- Extract a **layout path** (or set of contig paths) that traverses reads in order
+
+### 3. Consensus
+- For each contig path, align overlapping reads to a work sequence  
+- At each position, call the **consensus base** (e.g. majority vote, quality-weighted)  
+- Produce polished contigs representing the assembled genome
+
+---
+
+### Pros & Cons
+
+| Feature                   | OLC                                      |
+|---------------------------|------------------------------------------|
+| **Best for**              | Long reads (PacBio, ONT), moderate dataset sizes |
+| **Computational cost**    | High (all-vs-all overlaps ∼ O(N²) reads)  |
+| **Repeat resolution**     | Natural via overlap context              |
+| **Error handling**        | Can incorporate quality scores & polishing |
+| **Memory footprint**      | High for short-read datasets             |
+
+**Pros**
+- Handles variable read lengths and high error rates (long reads)  
+- Captures complex repeat structures via read overlaps  
+- Consensus phase can incorporate multiple rounds of polishing  
+
+**Cons**
+- All-vs-all overlap detection is computationally expensive  
+- Not suitable for extremely high-coverage short-read projects without downsampling  
+- Requires careful tuning of overlap length and identity thresholds  
+
+---
+
+### Popular OLC Assemblers
+- **Celera Assembler** – one of the first whole-genome OLC pipelines  
+- **Canu** (formerly PBcR) – optimized for noisy long reads, includes adaptive k-mer filtering  
+- **FALCON / FALCON-Unzip** – diploid assembly with haplotype phasing  
+- **Miniasm + Racon** – ultrafast long-read layout and polishing  
+
+---
+
+✅ **Section 3.1.4 complete:** “Overlap–Layout–Consensus (OLC) – classic assembly via read overlap detection”  
+---
+
+## 3.1.5 Assembly Metrics – N50/L50, Total Length, Completeness (BUSCO)
+
+### Key Definitions
+
+- **Total Assembly Length**  
+  Sum of the lengths of all contigs or scaffolds. Reflects how much of the genome you’ve recovered.
+
+- **N50**  
+  The length _N_ such that 50% of the total assembly length is contained in contigs of length ≥ _N_.  
+  1. Sort contigs by length (long → short).  
+  2. Sum their lengths until you reach half of the total assembly length.  
+  3. The length of the contig at that point is the N50.
+
+- **L50**  
+  The minimum number of contigs whose combined length makes up at least 50% of the total assembly.  
+  Equivalently, the rank of the contig at N50 in the sorted list.
+
+- **Completeness (BUSCO)**  
+  **BUSCO** (Benchmarking Universal Single-Copy Orthologs) estimates the proportion of expected single-copy orthologous genes that are:
+  - **C**: Complete (single-copy [S] or duplicated [D])  
+  - **F**: Fragmented  
+  - **M**: Missing  
+  from your assembly, based on a lineage-specific database.  
+
+---
+
+### Tools & Commands
+
+1. **QUAST** (Quality Assessment)  
+   ```bash
+   quast.py contigs.fasta -o quast_report/
+```
+
+Generates a report with contig counts, N50/L50, total length, GC%, and more.
+
+2. BUSCO (Completeness)
+```bash
+busco \
+  -i contigs.fasta \
+  -o busco_out \
+  -l bacteria_odb10 \
+  -m genome
+
+```
+Reports percentage of complete, fragmented, and missing orthologs.
+
+## Example QUAST Summary
+| Metric               | Value      |
+|----------------------|------------|
+| Number of contigs    | 45         |
+| Total length (bp)    | 4,736,284  |
+| Largest contig (bp)  | 892,341    |
+| N50 (bp)             | 327,814    |
+| L50                  | 5          |
+| GC content (%)       | 50.3       |
+
+
+## Example BUSCO Results (bacteria_odb10)
+```bash
+# BUSCO version: 5.0.0
+# Running in mode: genome
+# Lineage dataset: bacteria_odb10 (n=124)
+# 
+# C:98.4%[S:97.6%,D:0.8%],F:0.8%,M:0.8%,n:124
+
+```
+- **C (Complete):** 98.4% of the 124 expected genes are fully present.  
+- **S (Single-copy):** 97.6%.  
+- **D (Duplicated):** 0.8%.  
+- **F (Fragmented):** 0.8%.  
+- **M (Missing):** 0.8%.  
+
+---
+
+✅ **Section 3.1.5 complete:** “Assembly Metrics – N50/L50, total length, completeness (BUSCO scores)”
+```text
+::contentReference[oaicite:0]{index=0}
+```
