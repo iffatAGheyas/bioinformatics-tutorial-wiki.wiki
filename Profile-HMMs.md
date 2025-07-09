@@ -83,3 +83,70 @@ BiocManager::install(c("Biostrings","msa"))
 # CRAN for pure-R HMMs & motif utilities
 install.packages(c("aphid","seqLogo","ggseqlogo"))
 ```
+### 3.1 PSSM Motif Scanning in R
+
+Below is the full R script you can copy-&-paste into RStudio (or your R console) to scan a protein motif via a PSSM.  It reads your aligned MSA, builds a log-odds matrix, slides it over a target, and reports high-scoring windows.
+
+```r
+# Full R code for protein PSSM motif scanning (fixed indexing)
+
+# 1. Load required package
+library(Biostrings)
+
+# 2. Read your aligned MSA (3 sequences × 19 columns)
+msa_aligned <- readAAStringSet("msa_aligned.fasta")
+
+# 3. Build the position‐frequency matrix (PFM)
+cm_all   <- consensusMatrix(msa_aligned, as.prob = FALSE)
+AA_order <- c("A","C","D","E","F","G","H","I","K","L",
+              "M","N","P","Q","R","S","T","V","W","Y")
+pfm      <- cm_all[AA_order, , drop = FALSE]
+
+# 4. Convert counts → frequencies
+n_seqs <- length(msa_aligned)
+freqs  <- pfm / n_seqs
+
+# 5. Define uniform background probabilities
+bg <- setNames(rep(1/20, length(AA_order)), AA_order)
+
+# 6. Compute the log-odds PSSM
+pssm <- log2(freqs / bg)
+
+# 7. Prepare your target sequence and sliding windows
+target <- "XXMVLSPADKTNVKAAWGKLGYY"
+t_aa   <- strsplit(target, "")[[1]]
+w      <- ncol(pssm)                   # window width = 19
+pos    <- seq_len(length(t_aa) - w + 1)
+
+# 8. Identify windows containing only standard amino acids
+valid_pos <- Filter(function(i) {
+  all(t_aa[i:(i + w - 1)] %in% AA_order)
+}, pos)
+
+# 9. Score each valid window with numeric indices
+scores <- setNames(rep(NA_real_, length(pos)), pos)
+for (i in valid_pos) {
+  window   <- t_aa[i:(i + w - 1)]
+  row_idx  <- match(window, AA_order)    # numeric row indices
+  col_idx  <- seq_len(w)                 # 1:w
+  scores[as.character(i)] <- sum(pssm[cbind(row_idx, col_idx)])
+}
+
+# 10. Print all window scores
+cat("PSSM window scores (NA = skipped):\n")
+print(scores)
+
+# 11. Compute threshold (70% of max) and report hits
+threshold <- max(scores, na.rm = TRUE) * 0.7
+hits      <- as.numeric(names(scores)[scores >= threshold])
+cat("\nWindows ≥ 70% of max (", round(threshold, 1), "):\n", hits, "\n", sep = "")
+```
+### Example Console Output
+![image](https://github.com/user-attachments/assets/76405583-0d0c-4f18-a76b-f9e127e9464f)
+- **Windows 1 & 2 → NA:** skipped because they include the non-standard “X” residues.  
+- **Window 3 → 78.78:** the exact consensus motif `MVLSPADKTNVKAAWGKLG` scores highest.  
+- **Windows 4 & 5 → –Inf:** include a residue with zero frequency in that column of the MSA (`log₂(0) = –∞`).  
+
+**Threshold = 0.7 × 78.78 ≈ 55.1:** only window 3 exceeds this, pinpointing the motif’s location in the target.
+
+This completes the PSSM Motif Scanning portion of Module 2.3.  
