@@ -1,4 +1,10 @@
-# Module 2.3: Profile HMMs & Motif Finding
+# Profile HMMs & Motif Finding
+
+**Module 2.3: Profile HMMs & Motif Finding**  
+**Prerequisites:** [Multiple Sequence Alignment](Multiple-Sequence-Alignment)  
+**Next:** [Genomics & Variants → Genome Assembly Concepts](Genome-Assembly-Concepts)
+
+---
 
 **In this module we will**  
 1. Understand what **motifs** and **profile HMMs** are, and why they’re so powerful for detecting conserved patterns in proteins.  
@@ -242,3 +248,54 @@ cat("\nViterbi log-odds for full target:\n", vt$score, "\n", sep = "")
 **Output:**
 
 ![image](https://github.com/user-attachments/assets/aebbf595-d883-4d6d-b967-b18fca370918)
+
+# Profile HMM Construction & Search (HMMER CLI)
+
+In this section we’ll see how to install and run the HMMER command-line tools under WSL Ubuntu to build a profile HMM from your multiple sequence alignment and then search it against a small FASTA of targets.
+
+## A. Installing WSL & HMMER
+
+1. **Enable WSL & install Ubuntu**  
+   Open PowerShell as **Administrator** and run:
+```powershell
+wsl --install
+```
+This will download & install the latest Windows Subsystem for Linux and Ubuntu.
+
+2. **Launch Ubuntu**  
+   Hit the Windows (⊞) key, type **Ubuntu**, and open it.
+
+3. **Install HMMER**  
+   In the Ubuntu terminal, run:
+   ```bash
+   sudo apt-get update
+   sudo apt-get install -y hmmer
+```
+This makes `hmmbuild` and `hmmsearch` available in your WSL environment.
+
+## B. Prepare Your Files
+
+Make sure your working directory contains:
+
+- `msa_aligned.fasta` — your MSA of related protein sequences (e.g. 3 seq × 19 cols).  
+- `target_sequences.fasta` — the FASTA of one or more longer query sequences.  
+
+If you need to create `target_sequences.fasta`, you can do:
+```bash
+cd /mnt/c/Users/IAGhe/OneDrive/Documents/Bioinformatics
+
+cat > target_sequences.fasta << 'EOF'
+>myTarget1
+XXMVLSPADKTNVKAAWGKLGYY
+>myTarget2
+GGTAVLSADKTNVKAAWGKVGAA
+EOF
+```
+## C. Build the Profile HMM
+```bash
+cd /mnt/c/Users/IAGhe/OneDrive/Documents/Bioinformatics
+hmmbuild profile.hmm msa_aligned.fasta
+
+```
+### Output:
+![image](https://github.com/user-attachments/assets/8fdd22e0-7628-43f8-aadd-63a218d60c34)
