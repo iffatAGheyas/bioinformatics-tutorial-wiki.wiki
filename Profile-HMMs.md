@@ -297,5 +297,15 @@ cd /mnt/c/Users/IAGhe/OneDrive/Documents/Bioinformatics
 hmmbuild profile.hmm msa_aligned.fasta
 
 ```
-### Output:
-![image](https://github.com/user-attachments/assets/8fdd22e0-7628-43f8-aadd-63a218d60c34)
+### Expected Output:
+```text
+# hmmbuild :: profile HMM construction from multiple sequence alignments
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# input alignment file:    msa_aligned.fasta
+# output HMM file:         profile.hmm
+#
+# idx  name         nseq  alen  mlen  eff_nseq  re/pos  description
+# 1    msa_aligned  3     19    19    3.00      2.597
+# CPU time: 0.00u 0.00s 00:00:00.00 Elapsed: 00:00:00.01
+```
+
