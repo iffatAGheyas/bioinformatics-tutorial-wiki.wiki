@@ -101,3 +101,62 @@ quast spades_out/contigs.fasta -o quast_report/
 | **Downstream processing** | Variant calling, consensus  | Contig scaffolding, annotation   |
 
 ✅ **Section 3.1.1 complete**: “Assembly Strategies – reference-guided vs de novo”
+
+---
+## 3.1.2 Sequencing Technologies – Short Reads vs. Long Reads
+
+### Illumina (Short Reads)
+**Pros**
+- Very high per-base accuracy (>99.9%)  
+- Extremely high throughput (hundreds of Gb per run)  
+- Low cost per Gb  
+- Mature ecosystem of bioinformatics tools  
+
+**Cons**
+- Read length limited to ~50–300 bp  
+- Difficult to resolve long repeats or structural variants  
+- Library preparation can introduce GC-bias  
+
+**Typical Use Cases**
+- SNP & small indel calling  
+- RNA-Seq / transcript quantification  
+- Targeted resequencing (exomes, panels)  
+
+---
+
+### PacBio & Oxford Nanopore (Long Reads)
+**Pros**
+- Read lengths from 10 kb up to >100 kb  
+- Excellent for spanning repeats & structural variants  
+- Direct detection of base modifications (ONT)  
+- Phasing of haplotypes in diploid/polyploid genomes  
+
+**Cons**
+- Higher raw error rate (∼90–99% depending on chemistry)  
+- Lower overall throughput per run  
+- Higher cost per Gb (though improving)  
+- Bioinformatics pipelines still maturing  
+
+**Typical Use Cases**
+- De novo genome assembly  
+- Structural variant discovery  
+- Full-length isoform sequencing  
+- Metagenome assembly & phasing  
+
+---
+
+### Technology Comparison
+
+| Feature                | Illumina (Short Reads)        | PacBio / ONT (Long Reads)        |
+|------------------------|-------------------------------|----------------------------------|
+| **Read length**        | 50 – 300 bp                   | 10 kb – 100 kb+                   |
+| **Per-base accuracy**  | > 99.9 %                      | ∼ 90 – 99 %                      |
+| **Throughput**         | Very high                     | Moderate                         |
+| **Cost per Gb**        | Low                           | Higher                           |
+| **Bias**               | GC-bias possible              | Systematic indel/errors          |
+| **Ideal applications** | SNP/indel calling, RNA-Seq    | De novo assembly, SV detection   |
+
+✅ **Section 3.1.2 complete**: “Sequencing Technologies – short reads (Illumina) vs. long reads (PacBio, Oxford Nanopore)”
+
+---
+
