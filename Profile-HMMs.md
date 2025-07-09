@@ -150,3 +150,93 @@ cat("\nWindows ≥ 70% of max (", round(threshold, 1), "):\n", hits, "\n", sep =
 **Threshold = 0.7 × 78.78 ≈ 55.1:** only window 3 exceeds this, pinpointing the motif’s location in the target.
 
 This completes the PSSM Motif Scanning portion of Module 2.3.  
+---
+## # Profile HMM Construction & Search (Pure R, aphid)
+### 1. Install dependencies
+```r
+# run once in a fresh R session
+install.packages("aphid", repos = "https://cloud.r‐project.org")
+BiocManager::install("Biostrings")          # if you haven’t already
+
+```
+### 2. Build the Profile HMM
+```r
+library(Biostrings)  # FASTA I/O
+library(aphid)       # PHMM algorithms
+
+# 2.1 Read your aligned MSA (3 seq × 19 cols)
+msa_aligned <- readAAStringSet("msa_aligned.fasta")
+
+# 2.2 Convert to a list of plain character vectors
+alignment_list <- lapply(
+  as.character(msa_aligned),
+  function(s) strsplit(s, split = "")[[1]]
+)
+
+# 2.3 Derive the PHMM with a small pseudocount
+AA_order <- c("A","C","D","E","F","G","H","I","K","L",
+              "M","N","P","Q","R","S","T","V","W","Y")
+phmm <- derivePHMM(
+  alignment_list,
+  symbols    = AA_order,
+  pseudocount = 0.01
+)
+
+# 2.4 Inspect the model structure
+str(phmm)
+# ── List of 16 ──
+#  $ core       : num [1:19] 1 1 1 1 1 1 ...
+#  $ insert     : logi [1:19] FALSE FALSE ...
+#  $ delete     : logi [1:19] FALSE FALSE ...
+#  $ start      : num [1:3] 0.3333 0.3333 0.3333
+#  $ end        : num [1:3] 0.000 0.000 0.000
+#  … plus other slots (A, E, qa, qe, weights, etc.)
+#  attr(*, "class") = "PHMM"
+
+```
+**Output:**
+![image](https://github.com/user-attachments/assets/6a5daad3-a9ca-49c8-8187-0aea1adb962e)
+
+### 3. Slide & Score Windows
+```r
+# 3.1 Prepare your target sequence
+target     <- "XXMVLSPADKTNVKAAWGKLGYY"
+t_letters  <- strsplit(target, "")[[1]]
+w          <- length(phmm$core)              # window width = 19
+positions  <- seq_len(length(t_letters) - w + 1)
+
+# 3.2 Score each valid window with the forward algorithm
+scores_hmm <- setNames(rep(NA_real_, length(positions)), positions)
+for (i in positions) {
+  window <- t_letters[i:(i + w - 1)]
+  if (all(window %in% AA_order)) {
+    fw <- forward(phmm, window, odds = TRUE)
+    scores_hmm[i] <- fw$score
+  }
+}
+
+# 3.3 Display the per-window log-odds scores
+cat("PHMM window scores (NA = skipped):\n")
+print(scores_hmm)
+
+```
+**Output:**
+![image](https://github.com/user-attachments/assets/94339c9a-017c-47d8-ae83-f98666c91291)
+
+### ## 4. Find the Best Hit
+```r
+best_pos <- which(scores_hmm == max(scores_hmm, na.rm = TRUE))
+cat("\nBest-scoring window position:", best_pos, "\n")
+``
+**Output**
+![image](https://github.com/user-attachments/assets/969b2b4a-6079-473d-a33d-d1e4d84d408c)
+
+
+### 5. Viterbi Alignment of the Full Sequence
+```r
+vt <- Viterbi(phmm, t_letters)
+cat("\nViterbi log-odds for full target:\n", vt$score, "\n", sep = "")
+
+```
+**Output:**
+![image](https://github.com/user-attachments/assets/aebbf595-d883-4d6d-b967-b18fca370918)
