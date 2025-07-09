@@ -229,6 +229,7 @@ best_pos <- which(scores_hmm == max(scores_hmm, na.rm = TRUE))
 cat("\nBest-scoring window position:", best_pos, "\n")
 ```
 **Output**
+
 ![image](https://github.com/user-attachments/assets/969b2b4a-6079-473d-a33d-d1e4d84d408c)
 
 
@@ -239,4 +240,5 @@ cat("\nViterbi log-odds for full target:\n", vt$score, "\n", sep = "")
 
 ```
 **Output:**
+
 ![image](https://github.com/user-attachments/assets/aebbf595-d883-4d6d-b967-b18fca370918)
