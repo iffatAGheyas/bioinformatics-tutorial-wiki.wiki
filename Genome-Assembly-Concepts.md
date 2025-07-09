@@ -160,3 +160,70 @@ quast spades_out/contigs.fasta -o quast_report/
 
 ---
 
+## 3.1.3 k-mer & de Bruijn Graphs – Constructing and Traversing the Graph for Assembly
+
+### What Is a k-mer?
+- A **k-mer** is any subsequence of length *k* extracted from your reads.  
+- Example: from the read `AATGC`, and *k* = 3, we get the k-mers:  
+```text
+AAT, ATG, TGC
+```
+
+### The de Bruijn Graph Model
+- **Nodes** represent all possible (k – 1)-mers.  
+- **Directed edges** represent each k-mer, connecting its prefix (first k – 1 bases) to its suffix (last k – 1 bases).  
+- Assembly becomes an **Eulerian path** problem: find a path that traverses every edge exactly once.
+
+#### Example (k = 3)
+1. **Reads**  
+```text
+AATGC
+```
+2. **Extract k-mers** 
+```text
+AAT, ATG, TGC
+```
+3. **Build nodes** (k – 1 = 2)  
+```text
+AA, AT, TG, GC
+```
+4. **Add edges**  
+- AAT: AA → AT  
+- ATG: AT → TG  
+- TGC: TG → GC  
+5. **Traverse**  
+An Eulerian path:  
+```text
+AA → AT → TG → GC
+```
+Reconstruct the genome:  
+```text
+AATGC
+```
+
+---
+
+### Practical Considerations
+- **Choosing k**  
+- Small *k* → graph highly connected, risk of repeats collapsing  
+- Large *k* → graph fragmented, less overlap between reads  
+- **Error handling**  
+- Sequencing errors create “tips” (dead‐end branches) and “bubbles” (parallel paths)  
+- Assemblers trim tips and pop bubbles to clean the graph  
+- **Graph simplification**  
+- **Tip trimming**: remove short dead‐end paths  
+- **Bubble popping**: merge parallel paths that differ by few bases
+
+---
+
+### Popular de Bruijn Graph Assemblers
+- **SPAdes** (short reads, multi-k)  
+- **Velvet** (short reads)  
+- **ABySS** (distributed, short reads)  
+- **MEGAHIT** (metagenomes)  
+
+Each implements its own heuristics for error correction, k-mer counting, graph simplification, and contig extraction.
+
+---
+
+✅ **Section 3.1.3 complete:** “k-mer & de Bruijn Graphs – constructing and traversing the graph for assembly”  
