@@ -487,9 +487,3 @@ flye \
 
 ---
 
-✅ **Section 3.1.6 complete:** “Popular Tools – SPAdes, Velvet (short reads); Canu, Flye (long reads)”
-
-```text
-::contentReference[oaicite:0]{index=0}
-
-```
