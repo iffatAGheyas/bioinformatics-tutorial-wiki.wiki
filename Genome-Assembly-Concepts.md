@@ -364,9 +364,7 @@ Reports percentage of complete, fragmented, and missing orthologs.
 ---
 
 ✅ **Section 3.1.5 complete:** “Assembly Metrics – N50/L50, total length, completeness (BUSCO scores)”
-```text
-::contentReference[oaicite:0]{index=0}
-```
+
 ## 3.1.6 Popular Tools – SPAdes, Velvet (short reads); Canu, Flye (long reads)
 
 Below are four widely used assemblers—two optimized for short Illumina reads, two for long‐read data.
