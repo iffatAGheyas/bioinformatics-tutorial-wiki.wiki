@@ -7,7 +7,6 @@
 wget -O ref_genome.fa.gz \
   ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
 gunzip ref_genome.fa.gz
-
 ```
 
      - **(Optional) Build your own reference** by concatenating contigs:  
