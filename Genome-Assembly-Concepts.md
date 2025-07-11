@@ -485,3 +485,34 @@ flye \
 
 ---
 
+# Hands-On Demo – assemble a small bacterial genome and evaluate output
+
+This tutorial walks you through a fully reproducible de novo assembly of a small bacterial genome (e.g., *E. coli* K-12 MG1655, ~4.6 Mb) using **synthetic reads**, **SPAdes**, and quality assessment with **BUSCO** (and optionally **QUAST**).
+
+---
+
+## 1. Prepare your environment
+
+In your **WSL Ubuntu** shell:
+
+```bash
+# Update package list & install Python venv support
+sudo apt update
+sudo apt install -y python3-venv
+```
+Re-create and enter your project venv:
+
+```bash
+cd /mnt/c/Users/IAGhe/OneDrive/Documents/Bioinformatics
+python3 -m venv iss_env
+source iss_env/bin/activate
+
+```
+
+With (iss_env) on your prompt, upgrade pip and install InSilicoSeq:
+
+```bash
+pip install --upgrade pip
+pip install insilicoseq
+
+```
