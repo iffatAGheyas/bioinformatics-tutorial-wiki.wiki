@@ -24,3 +24,23 @@ bowtie2 -p 8 \
   -2 raw_reads/simulated_small_R2.fastq \
   -S aln.bt2.sam
 ```
+
+### **Minimap2**
+Designed for long reads (PacBio/ONT), but also has a mode for short reads (-x sr).
+
+```bash
+# short-read mode
+minimap2 -t 8 -x sr \
+  ref_genome.fa \
+  raw_reads/simulated_small_R1.fastq \
+  raw_reads/simulated_small_R2.fastq \
+  > aln.mm2.sam
+```
+## Converting & sorting
+After alignment, convert and sort your SAM into a BAM file (faster to index & query):
+
+```bash
+# Convert SAM → BAM, sort, and index
+samtools view -@ 8 -bS aln.bwa.sam | samtools sort -@ 8 -o aln.bwa.sorted.bam
+samtools index aln.bwa.sorted.bam
+```
