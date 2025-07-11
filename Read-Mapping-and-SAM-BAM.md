@@ -3,7 +3,7 @@
 - [**Overview**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/overview)  
   What is read mapping and why we use SAM/BAM formats 
 
-- **Reference Genome Preparation**  
+- [**Reference Genome Preparation**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Reference-Genome-Preparation)  
   - Downloading or building a FASTA reference  
   - Indexing with BWA/Bowtie2/minimap2  
 
