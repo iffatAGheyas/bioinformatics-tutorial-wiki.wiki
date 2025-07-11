@@ -1,7 +1,7 @@
 ## Read Mapping & SAM/BAM
 
 - **Overview**  
-  What is read mapping and why we use SAM/BAM formats  
+  [What is read mapping and why we use SAM/BAM formats] (https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/overview)  
 
 - **Reference Genome Preparation**  
   - Downloading or building a FASTA reference  
