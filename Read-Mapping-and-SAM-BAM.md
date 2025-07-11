@@ -28,7 +28,7 @@
   - `samtools depth`  
   - `bedtools genomecov`  
 
-- **Filtering & Cleanup**  
+- [**Filtering & Cleanup**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Filtering-and-Cleanup)  
   - Removing PCR duplicates  
   - Filtering by mapping quality / FLAG  
 
