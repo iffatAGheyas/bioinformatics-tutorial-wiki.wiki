@@ -13,3 +13,5 @@ Once your reference is indexed, the next step is to map your sequencing reads an
     raw_reads/simulated_small_R2.fastq \
     > aln.bwa.sam
 ```
+**Bowtie2**
+Also optimized for short reads, supports both “end‐to‐end” and “local” (soft-clipped) alignments.
