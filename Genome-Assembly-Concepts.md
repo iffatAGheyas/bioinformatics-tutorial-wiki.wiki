@@ -578,3 +578,80 @@ ls -lh raw_reads/simulated_small_*\.fastq
 ls raw_reads/simulated_small_abundance.txt
 
 ```
+
+## 6. Assemble with SPAdes
+Make sure SPAdes is installed in WSL (sudo apt install spades), then:
+
+```bash
+spades.py \
+  --threads 8 \
+  --memory 12 \
+  -1 raw_reads/simulated_small_R1.fastq \
+  -2 raw_reads/simulated_small_R2.fastq \
+  -o assembly/spades_output
+
+```
+
+When it finishes, your assembled contigs live in:
+
+```bash
+ls assembly/spades_output/contigs.fasta
+
+```
+
+## 7. Inspect your assembly
+ ### 1. List output files
+
+```bash
+ls assembly/spades_output
+```
+###  2. Count contigs & view the first one
+
+```bash
+grep -c "^>" assembly/spades_output/contigs.fasta
+head -n5 assembly/spades_output/contigs.fasta
+```
+
+## 8. Basic assembly statistics
+If you have seqkit:
+
+```bash
+seqkit stats assembly/spades_output/contigs.fasta
+
+```
+
+This gives you number of contigs, total length, N50, etc.
+
+## 9. Evaluate completeness with BUSCO
+Install BUSCO if needed (sudo apt install busco), then run:
+
+```bash
+busco \
+  -i assembly/spades_output/contigs.fasta \
+  -l bacteria_odb10 \
+  -o busco_out \
+  -m genome
+
+```
+
+You’ll see a summary like:
+
+```mathematica
+C:100.0% [S:100.0%,D:0.0%], F:0.0%, M:0.0%, n:124
+124 Complete BUSCOs (C)
+```
+
+## 10. (Optional) Assess with QUAST
+If QUAST is available:
+
+```bash
+quast.py \
+  assembly/spades_output/contigs.fasta \
+  -R ref_genome.fa \
+  -o quast_report
+
+```
+Inspect quast_report/report.tsv for N50, genome fraction, misassemblies, etc.
+
+---
+You have now gone from reference genome → synthetic reads → de novo assembly → quality assessment in one reproducible pipeline!
