@@ -1,0 +1,14 @@
+### Aligning Reads
+
+Once your reference is indexed, the next step is to map your sequencing reads and produce SAM/BAM files for downstream analysis.
+
+- **BWA-MEM**  
+  Best suited for short Illumina reads (100–300 bp). It performs a fast gapped alignment.  
+  ```bash
+  # map paired‐end reads, 8 threads
+  bwa mem -t 8 \
+    ref_genome.fa \
+    raw_reads/simulated_small_R1.fastq \
+    raw_reads/simulated_small_R2.fastq \
+    > aln.bwa.sam
+```
