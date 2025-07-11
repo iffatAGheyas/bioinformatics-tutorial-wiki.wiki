@@ -4,12 +4,12 @@
   1. **Obtain or build a FASTA reference**  
      - **Download a published genome** (e.g. *E. coli* K-12 MG1655 RefSeq):  
 
-       ```bash
-       wget -O ref_genome.fa.gz \
+  ```bash
+wget -O ref_genome.fa.gz \
          ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/\
 GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
        gunzip ref_genome.fa.gz
-       ```  
+``` 
      - **(Optional) Build your own reference** by concatenating contigs:  
        ```bash
        cat contig1.fa contig2.fa … > ref_genome.fa
