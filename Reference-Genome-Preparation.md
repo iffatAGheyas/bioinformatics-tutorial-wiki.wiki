@@ -9,10 +9,11 @@ wget -O ref_genome.fa.gz \
 gunzip ref_genome.fa.gz
 ```
 
-     - **(Optional) Build your own reference** by concatenating contigs:  
-       ```bash
-       cat contig1.fa contig2.fa … > ref_genome.fa
-       ```
+     - **(Optional) Build your own reference** by concatenating contigs: 
+```bash
+cat contig1.fa contig2.fa … > ref_genome.fa
+``` 
+       
      - **Verify** the FASTA header & sequence:  
        ```bash
        head -n5 ref_genome.fa
