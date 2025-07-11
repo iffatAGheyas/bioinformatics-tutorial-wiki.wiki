@@ -516,3 +516,65 @@ pip install --upgrade pip
 pip install insilicoseq
 
 ```
+## 2. Clean up any previous runs
+Remove leftover data so you start fresh:
+```bash
+mkdir -p raw_reads/simulated_small
+mkdir -p assembly/spades_output
+
+```
+## 3. Create work directories
+```bash
+mkdir -p raw_reads/simulated_small
+mkdir -p assembly/spades_output
+
+```
+
+## 4. Obtain or verify the reference genome
+
+### 4. Obtain (or verify) the reference genome
+
+If you **don’t yet have** `ref_genome.fa` in your project root, download and unzip the NCBI RefSeq for *E. coli* K-12 MG1655:
+
+```bash
+# (re)download the compressed RefSeq FASTA
+wget -O ref_genome.fa.gz \
+  ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/\
+GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+
+# decompress to plain FASTA
+gunzip ref_genome.fa.gz
+```
+Once you have ref_genome.fa, verify that it contains the expected header and sequence:
+```bash
+head -n5 ref_genome.fa
+# >NC_000913.3 Escherichia coli K-12 substr. MG1655, complete genome
+# AGCTTTCATTCTG...      ← looks like DNA sequence
+# GATCTGGCAG...  
+```
+If you already had ref_genome.fa, just run the head command above to confirm it’s uncompressed and correct.
+
+## 5. Simulate 500 K paired-end Illumina reads
+Use InSilicoSeq’s built-in hiseq error model to generate ~50× coverage:
+
+```bash
+time iss generate \
+  --model hiseq \
+  --genomes ref_genome.fa \
+  --n_reads 500000 \
+  --cpus 8 \
+  --output raw_reads/simulated_small
+```
+
+After ~1 min you should see status messages culminating in “Read generation complete.”
+
+
+Verify the two FASTQs and abundance file:
+```bash
+ls -lh raw_reads/simulated_small_*\.fastq
+# raw_reads/simulated_small_R1.fastq   68M
+# raw_reads/simulated_small_R2.fastq   68M
+
+ls raw_reads/simulated_small_abundance.txt
+
+```
