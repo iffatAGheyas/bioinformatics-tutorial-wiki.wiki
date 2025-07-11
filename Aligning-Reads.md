@@ -4,7 +4,8 @@ Once your reference is indexed, the next step is to map your sequencing reads an
 
 - **BWA-MEM**  
   Best suited for short Illumina reads (100–300 bp). It performs a fast gapped alignment.  
-  ```bash
+
+```bash
   # map paired‐end reads, 8 threads
   bwa mem -t 8 \
     ref_genome.fa \
