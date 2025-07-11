@@ -25,3 +25,22 @@ samtools markdup aln.fixmate.sorted.bam aln.markdup.bam
 #    - Or to *remove* them directly:
 samtools markdup -r aln.fixmate.sorted.bam aln.dedup.bam
 ```
+-**Filter by mapping quality & FLAG bits**
+Drop low‐confidence or secondary/supplementary alignments to keep only your best, primary mappings:
+
+```bash
+# keep only reads with MAPQ ≥ 30, remove unmapped(0x4), secondary(0x100) & supplementary(0x800)
+samtools view -b \
+  -q 30 \
+  -F 0x904 \
+  aln.dedup.bam \
+  > aln.filtered.bam
+
+# index for fast access
+samtools index aln.filtered.bam
+
+```
+- `-q 30` require MAPQ ≥ 30  
+- `-F 0x904` mask out the bits 0x4 (unmapped), 0x100 (secondary), and 0x800 (supplementary)
+
+After these steps, `aln.filtered.bam` contains a clean, duplicate-free, high-quality alignment ready for variant calling, coverage analysis, or visualization.
