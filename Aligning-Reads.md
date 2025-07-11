@@ -15,3 +15,12 @@ Once your reference is indexed, the next step is to map your sequencing reads an
 ```
 ### **Bowtie2**
 Also optimized for short reads, supports both “end‐to‐end” and “local” (soft-clipped) alignments.
+
+```bash
+# map against a Bowtie2 index (built earlier), 8 threads
+bowtie2 -p 8 \
+  -x ref_bt2_index \
+  -1 raw_reads/simulated_small_R1.fastq \
+  -2 raw_reads/simulated_small_R2.fastq \
+  -S aln.bt2.sam
+```
