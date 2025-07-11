@@ -21,3 +21,21 @@ awk '{sum+=$3; count++} END {print "Avg depth =", sum/count}' depth.tsv
 ```bash
  awk '$3>0{cov++} END {print "Breadth =", cov/NR*100 "%"}' depth.tsv
 ```
+
+2. **bedtools genomecov**  
+
+```bash
+ # Per‐base coverage (same as samtools depth)
+bedtools genomecov -ibam aln.sorted.bam -d > cov_per_base.txt
+
+# Generate a bedGraph of contiguous regions with the same coverage
+bedtools genomecov -ibam aln.sorted.bam -bga > coverage.bedgraph
+```
+
+- **`-d`**: report depth at each base  
+     - **`-bga`**: emit BED-formatted blocks (`chrom start end depth`) for efficient visualization  
+     - View `coverage.bedgraph` in IGV or other genome browsers to see coverage peaks, gaps, and overall uniformity.
+
+With these tools you can assess both **how many reads** cover each position and **how evenly** your sequencing spans the genome—critical QC metrics before calling variants or quantifying expression.  
+
+
