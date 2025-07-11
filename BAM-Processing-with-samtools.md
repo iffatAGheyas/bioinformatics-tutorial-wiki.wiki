@@ -38,13 +38,13 @@ samtools flagstat aln.bwa.sorted.bam
 # Per-chromosome read counts and mapped length
 samtools idxstats aln.bwa.sorted.bam
 ```
-### -flagstat output example:
+-**flagstat output example:**
 ```text
 500000 + 0 in total (QC-passed reads + QC-failed reads)
 495000 + 0 mapped (99.0% : N/A)
 490000 + 0 paired in sequencing
 ```
-### -idxstats output example:
+-**idxstats output example:**
 ```text
 NC_000913.3    4641652    490000    5000
 ```
