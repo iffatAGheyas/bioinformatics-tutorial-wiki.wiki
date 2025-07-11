@@ -15,11 +15,12 @@ gunzip ref_genome.fa.gz
 cat contig1.fa contig2.fa … > ref_genome.fa
 ``` 
        
-     - **Verify** the FASTA header & sequence:  
-       ```bash
-       head -n5 ref_genome.fa
+- **Verify** the FASTA header & sequence:  
+
+```bash
+head -n5 ref_genome.fa
        # >NC_000913.3 Escherichia coli K-12 MG1655, complete genome
-       ```
+```
 
   2. **Index the reference for fast mapping**  
      Each aligner needs its own index format:
