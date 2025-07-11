@@ -3,6 +3,7 @@
 
   1. **Obtain or build a FASTA reference**  
      - **Download a published genome** (e.g. *E. coli* K-12 MG1655 RefSeq):  
+
        ```bash
        wget -O ref_genome.fa.gz \
          ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/\
