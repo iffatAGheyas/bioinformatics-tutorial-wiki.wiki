@@ -7,7 +7,7 @@
   - Downloading or building a FASTA reference  
   - Indexing with BWA/Bowtie2/minimap2  
 
-- **Aligning Reads**  
+- [**Aligning Reads**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Aligning-Reads)  
   - BWA-MEM  
   - Bowtie2  
   - Minimap2  
