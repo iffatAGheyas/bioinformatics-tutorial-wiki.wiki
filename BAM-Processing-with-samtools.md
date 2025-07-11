@@ -22,19 +22,19 @@ samtools sort -@ 8 -o aln.bwa.sorted.bam aln.bwa.bam
 
 ### 3. Index BAM
 ```bash
+# This generates aln.sorted.bam.bai
 samtools index aln.bwa.sorted.bam
 ```
--Creates an index file (.bai) to allow fast random access (e.g. by genomic coordinate).
+- **Why?**  
+  The index (`.bai`) lets you quickly jump to any region in the BAM without reading the entire file.
+
 
 ### 4. Quick Statistics
 **-Flag statistics**
 ```bash
+# Overall mapping summary (total reads, mapped reads, duplicates, etc.)
 samtools flagstat aln.bwa.sorted.bam
-```
-Reports total reads, mapped reads, duplicates, etc.
 
-**-Index statistics**
-```bash
+# Per-chromosome read counts and mapped length
 samtools idxstats aln.bwa.sorted.bam
 ```
-Shows per-reference (chromosome/contig) read counts and lengths.
