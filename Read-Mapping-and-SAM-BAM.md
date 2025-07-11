@@ -18,7 +18,7 @@
   - CIGAR strings (matches, insertions, deletions)  
   - Optional tags  
 
-- **BAM Processing with samtools**  
+- [**BAM Processing with samtools**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/BAM-Processing-with-samtools)  
   - Converting SAM → BAM (`samtools view`)  
   - Sorting (`samtools sort`)  
   - Indexing (`samtools index`)  
