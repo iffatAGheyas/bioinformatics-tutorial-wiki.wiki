@@ -38,3 +38,4 @@ samtools flagstat aln.bwa.sorted.bam
 # Per-chromosome read counts and mapped length
 samtools idxstats aln.bwa.sorted.bam
 ```
+### -flagstat output example:
