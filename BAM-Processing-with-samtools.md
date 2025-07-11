@@ -4,15 +4,21 @@ Once you have your SAM file, you can use **samtools** to convert, sort, index an
 
 ### 1. Convert SAM → BAM  
 ```bash
+# -b: output BAM; -S: input is SAM
 samtools view -bS aln.bwa.sam > aln.bwa.bam
-```
--bS tells samtools to output BAM and auto-detect SAM input.
 
-### 2. Sort BAM
-```bash
-samtools sort aln.bwa.bam -o aln.bwa.sorted.bam
 ```
--Sorts reads by reference position, which is required for indexing and many downstream tools.
+- **Why?**  
+  BAM is compressed (~4–5× smaller than SAM) and indexed, which makes downstream operations (sorting, querying) much faster.
+
+
+### 2. Sort the BAM
+```bash
+# -@ 8: use 8 threads; -o: output file
+samtools sort -@ 8 -o aln.bwa.sorted.bam aln.bwa.bam
+
+```
+
 
 ### 3. Index BAM
 ```bash
