@@ -24,7 +24,7 @@
   - Indexing (`samtools index`)  
   - Quick statistics (`samtools flagstat`, `samtools idxstats`)  
 
-- **Coverage & Depth Analysis**  
+- [**Coverage & Depth Analysis**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Coverage-and-Depth-Analysis)  
   - `samtools depth`  
   - `bedtools genomecov`  
 
