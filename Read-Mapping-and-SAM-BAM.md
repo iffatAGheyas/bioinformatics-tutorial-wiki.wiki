@@ -12,7 +12,7 @@
   - Bowtie2  
   - Minimap2  
 
-- [**SAM Format Deep Dive**]()  
+- [**SAM Format Deep Dive**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/SAM-Format-Deep-Dive)  
   - Mandatory fields (QNAME, FLAG, RNAME, etc.)  
   - SAM FLAG bits explained  
   - CIGAR strings (matches, insertions, deletions)  
