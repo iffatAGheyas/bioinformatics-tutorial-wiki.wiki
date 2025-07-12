@@ -30,4 +30,4 @@ bcftools stats sorted.vcf.gz > stats.txt
 # view a summary plot of those stats
 plot-vcfstats -p vcf_plots/ stats.txt
 ```
--**vcftools**
+- **vcftools**
