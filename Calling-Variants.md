@@ -43,8 +43,7 @@ deactivate
       | column -t \
       | less -S
     ```
-> All of the above is adapted from the InSilicoSeq hands-on demo :contentReference[oaicite:2]{index=2}.
-
+> All of the above is adapted from the InSilicoSeq hands-on demo.
 ---
 
 ### Haplotype-aware callers
@@ -68,7 +67,4 @@ deactivate
 
 
 
-Sources
-
-Ask ChatGPT
 
