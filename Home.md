@@ -25,7 +25,7 @@ This wiki provides a step-by-step guide from environment setup through advanced 
 ### 3. Genomics & Variants
 - [Genome Assembly Concepts](Genome-Assembly-Concepts)
 - [Read Mapping & SAM/BAM](Read-Mapping-and-SAM-BAM)
-- [Variant Calling & VCF Processing](Variant-Calling-and-VCF-Processing)
+- [Variant Calling & VCF Processing](Variant Calling)
 
 ### 4. Transcriptomics
 - [RNA-Seq Pipeline](RNA-Seq-Pipeline)
