@@ -8,7 +8,7 @@
   - Haplotype‐aware callers (GATK HaplotypeCaller, FreeBayes)  
   - Long‐read callers (Medaka, Clair3)
 
-- **VCF Format Deep Dive**  
+- [**VCF Format Deep Dive**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/VCF-Format-Deep-Dive)  
   - Mandatory columns (CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO, FORMAT)  
   - INFO and FORMAT subfields  
   - Genotype encoding (GT, DP, GQ)
