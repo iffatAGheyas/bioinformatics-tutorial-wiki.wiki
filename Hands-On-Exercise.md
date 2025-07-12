@@ -11,3 +11,36 @@ bwa mem -t 8 ref_genome.fa \
     raw_reads/simulated_small_R2.fastq \
 > aln.sam
 ```
+# 2. Convert SAM → sorted BAM & index
+
+```bash
+# convert & sort
+samtools view -bS aln.sam \
+  | samtools sort -@ 8 -o aln.sorted.bam
+
+# build BAM index
+samtools index aln.sorted.bam
+
+```
+# 3. Evaluate mapping rates & read counts
+```bash
+# overall flag statistics (mapped %, duplicates, etc.)
+samtools flagstat aln.sorted.bam > flagstat.txt
+
+# per-chromosome read counts
+samtools idxstats aln.sorted.bam > idxstats.txt
+```
+# 4. Compute coverage & depth
+```bash
+# per-base depth
+samtools depth aln.sorted.bam > cov_per_base.txt
+
+# inspect first 10 positions
+head -n 10 cov_per_base.txt
+
+# summary: mean & max coverage
+awk '{sum+=$3; if($3>max) max=$3} END {print "mean:", sum/NR, "max:", max}' cov_per_base.txt
+```
+
+Optional: if you have Bedtools installed, you can also generate a BedGraph of coverage
+
