@@ -3,7 +3,7 @@
 - [**Overview**](VC-Overview)  
   What is variant calling, types of variants, and why we use VCFs
 
-- **Calling Variants**  
+- [**Calling Variants**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Calling-Variants)  
   - Pileup‐based callers (bcftools mpileup + call)  
   - Haplotype‐aware callers (GATK HaplotypeCaller, FreeBayes)  
   - Long‐read callers (Medaka, Clair3)
