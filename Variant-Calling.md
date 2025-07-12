@@ -13,7 +13,7 @@
   - INFO and FORMAT subfields  
   - Genotype encoding (GT, DP, GQ)
 
-- **Basic VCF Operations (bcftools & vcftools)**  
+- [**Basic VCF Operations (bcftools & vcftools)**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Basic-VCF-Operations)  
   - View, filter & query (`bcftools view`, `vcftools --recode`)  
   - Sort & index (`bcftools sort`, `bcftools index`)  
   - Summary stats (`bcftools stats`, `vcftools --freq`)
