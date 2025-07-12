@@ -1,6 +1,6 @@
 ## Variant Calling & VCF Processing
 
-- **Overview**  
+- [**Overview**](VC-Overview)  
   What is variant calling, types of variants, and why we use VCFs
 
 - **Calling Variants**  
