@@ -32,7 +32,7 @@
   - Removing PCR duplicates  
   - Filtering by mapping quality / FLAG  
 
-- **Alignment Visualization**  
+- [**Alignment Visualization**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Alignment-Visualization)  
   - Loading BAM in IGV or Tablet  
 
 - [**Hands-On Exercise**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Hands-On-Exercise)  
