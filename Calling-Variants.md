@@ -48,9 +48,22 @@ deactivate
 
 ### Haplotype-aware callers
 
-- **GATK HaplotypeCaller**  
+- **GATK HaplotypeCaller** 
+```bash
+# Requires GATK installed (via Conda or you can download the jar)
+gatk HaplotypeCaller \
+  -R ref_genome.fa \
+  -I aln.filtered.bam \
+  -O gatk_variants.vcf.gz
+``` 
 - **FreeBayes**
-
+```bash
+# A lightweight, multiallelic haplotype caller
+freebayes \
+  -f ref_genome.fa \
+  aln.filtered.bam \
+  > freebayes_variants.vcf
+```
 *(Commands to run these would follow a similar pattern: index the BAM, then invoke the caller with `-R ref_genome.fa`, `-I aln.sorted.bam`, and appropriate output flags.)*
 
 ---
@@ -58,7 +71,25 @@ deactivate
 ### Long-read callers
 
 - **Medaka** (for ONT data)  
+```bash
+# After mapping ONT reads with minimap2
+medaka_variant \
+  -i ont_reads.fastq.gz \
+  -d ref_genome.fa \
+  -b ont_aln.bam \
+  -o medaka_variants
+```
 - **Clair3**
+
+```bash
+# Clair3 Docker or conda install; specify platform 'ont' or 'hifi'
+clair3.sh \
+  --bam ont_aln.bam \
+  --ref ref_genome.fa \
+  --threads 8 \
+  --platform ont \
+  --output clair3_out
+```
 
 *(These tools take long-read alignments (e.g. minimap2 → BAM), then call variants using neural-network models trained on long-read error profiles.)*
 
