@@ -7,3 +7,8 @@
 ```bash
 deactivate
 ```
+2. **Install bcftools and tabix** (needed to call and index VCFs):
+    ```bash
+    sudo apt update
+    sudo apt install -y bcftools tabix
+    ```
