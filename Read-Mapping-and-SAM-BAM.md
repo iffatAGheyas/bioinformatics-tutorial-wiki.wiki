@@ -35,7 +35,7 @@
 - **Alignment Visualization**  
   - Loading BAM in IGV or Tablet  
 
-- **Hands-On Exercise**  
+- [**Hands-On Exercise**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Hands-On-Exercise)  
   1. Map simulated (or real) reads  
   2. Generate & index BAM  
   3. Evaluate mapping rates, coverage and QC metrics  
