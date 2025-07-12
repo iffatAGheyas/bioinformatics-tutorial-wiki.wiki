@@ -31,3 +31,18 @@ bcftools stats sorted.vcf.gz > stats.txt
 plot-vcfstats -p vcf_plots/ stats.txt
 ```
 - **vcftools**
+```bash
+# allele frequency distribution
+vcftools --gzvcf raw_snps_indels.vcf.gz --freq --out allele_freq
+
+# missing data per-sample or per-site
+vcftools --gzvcf raw_snps_indels.vcf.gz  --missing-indv
+vcftools --gzvcf raw_snps_indels.vcf.gz  --missing-site
+
+```
+Inspect the .frq output
+```bash
+head -n 10 allele_freq.frq
+```
+You should see columns like:
+<img width="1006" height="202" alt="image" src="https://github.com/user-attachments/assets/217ac5d2-d0b8-4ec9-87b3-c6c2f3b0a2ed" />
