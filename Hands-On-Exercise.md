@@ -44,3 +44,17 @@ awk '{sum+=$3; if($3>max) max=$3} END {print "mean:", sum/NR, "max:", max}' cov_
 
 Optional: if you have Bedtools installed, you can also generate a BedGraph of coverage
 
+```bash
+bedtools genomecov -ibam aln.sorted.bam -bg \
+  > coverage.bedgraph
+
+head -n 10 coverage.bedgraph
+```
+
+After completing these steps, you should have:
+
+- `aln.sorted.bam` + `aln.sorted.bam.bai`
+- QC reports: `flagstat.txt`, `idxstats.txt`
+- Coverage files: `cov_per_base.txt`, (optionally) `coverage.bedgraph`
+
+You can now load `aln.sorted.bam` into IGV or Tablet for visual inspection, or proceed to downstream analyses (variant calling, assembly polishing, etc.).
