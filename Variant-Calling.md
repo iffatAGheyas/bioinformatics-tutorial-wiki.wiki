@@ -32,7 +32,7 @@
   - Intersection & differences (`bcftools isec`)  
   - Concordance metrics
 
-- [**Population‐Level Analyses**]((https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Population-Level-Analyses)   
+- [**Population‐Level Analyses**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Population-Level-Analyses)   
   - Allele frequency spectrum (`vcftools --freq`)  
   - Linkage disequilibrium (`vcftools --geno-r2`)
 
