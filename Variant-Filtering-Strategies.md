@@ -35,8 +35,6 @@ bcftools index hard_filtered.genofilt.vcf.gz
 
 A more sophisticated, machine-learning approach that builds a model from known “truth” sites (e.g. HapMap, Omni, 1000 Genomes).
 
-<details>
-<summary>Prerequisites</summary>
 
 1. **Install GATK 4** (via Conda is easiest):  
  
