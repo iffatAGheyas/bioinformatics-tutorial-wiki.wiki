@@ -9,12 +9,13 @@ Once you have your final, annotated VCF (e.g. `annotated.vcf.gz`), it’s invalu
    - Unpack and run the provided `igv.sh` (Linux/macOS) or `igv.bat` (Windows)
 
 2. **Launch IGV**  
-   ```bash
-  # On Linux/Mac
+```bash
+# On Linux/Mac
 ~/Downloads/IGV_2.X.X/igv.sh &
 
 # On Windows (PowerShell)
 & 'C:\Program Files\IGV_2.X.X\igv.bat'
+
 ```
 ### 3. Load Reference Genome  
 - **Menu ▶ Genomes ▶ Load Genome from File…** ▶ select your `ref.fa`
