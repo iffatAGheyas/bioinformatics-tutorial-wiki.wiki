@@ -76,3 +76,75 @@ gatk ApplyVQSR \
   -O recalibrated_snps.vcf.gz
 
 ```
+> The `--truth-sensitivity-filter-level` (e.g. 99.0) controls the balance between sensitivity and specificity.
+
+## 3. Functional Filtering via Annotation
+
+Use `snpEff` (or similar, e.g. VEP, ANNOVAR) to predict each variant’s impact on gene models, then filter by predicted effect (HIGH, MODERATE, etc.).
+
+```bash
+# 3.1 Install (conda recommended)
+conda install -c bioconda snpeff
+
+# 3.2 List available databases
+snpEff databases | grep -i coli
+
+# 3.3 Download the matching genome DB (e.g. E. coli K-12 MG1655)
+snpEff download Escherichia_coli_str_k_12_substr_mg1655
+
+```
+If the download fails you can create your own “toy” DB:
+
+```bash
+# Create a local snpEff_data directory
+mkdir -p snpEff_data/toy
+
+# Write a minimal GFF3
+cat > snpEff_data/toy/genes.gff3 <<‘EOF’
+##gff-version 3
+##sequence-region NC_000913.3 1 1000
+NC_000913.3	.	gene	1	1000	.	+	.	ID=gene1;Name=DemoGene
+EOF
+
+# Edit snpEff.config (add at top):
+# data.dir = /full/path/to/your/ Bioinformatics/snpEff_data
+# toy.genome : Demo “toy” genome
+
+# Build snpEff DB
+snpEff build -gff3 -v toy
+
+```
+
+```bash
+# 3.4 Annotate your VCF
+snpEff ann -v Escherichia_coli_str_k_12_substr_mg1655 \
+   recalibrated_snps.vcf.gz \
+ > annotated_snps.vcf
+
+# 3.5 Filter by predicted impact (HIGH only)
+bcftools view \
+  -i 'ANN[0].IMPACT="HIGH"' \
+  annotated_snps.vcf \
+  -Oz -o high_impact.vcf.gz
+
+bcftools index high_impact.vcf.gz
+
+```
+**IMPACT categories:**
+- `HIGH` = disruptive (e.g. stop gain)  
+- `MODERATE` = non-disruptive but likely functional (e.g. missense)  
+- `LOW` / `MODIFIER` = unlikely to change protein function  
+
+## Additional Filters (optional)
+
+```bash
+vcftools --gzvcf annotated_snps.vcf.gz \
+         --freq --out allele_freq
+```
+- **Strand-bias, read-position bias, clustered variants, etc.** via `bcftools filter` expressions on INFO fields (e.g. `INFO/SB`, `INFO/RPBZ`, `INFO/SOR`).
+
+## Tips & Best Practices
+
+1. **Choose thresholds** based on your specific experiment (coverage, error profile, organism).  
+2. **Always index** (`.tbi`) after writing any new VCF.  
+3. **Keep an audit trail:** embed your exact filtering commands into your pipeline’s log or Git history so you can reproduce every step.  
