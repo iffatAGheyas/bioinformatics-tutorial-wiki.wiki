@@ -26,3 +26,29 @@ tabix -p vcf annotated.snpeff.vcf.gz
   #CHROM  POS     REF  ALT  …  INFO
   1       879317  G    A    …  ANN=A|missense_variant|MODERATE|TP53|…
 ```
+### 1.2 VEP (Ensembl Variant Effect Predictor)
+```bash
+# Install
+conda install -c bioconda ensembl-vep
+
+# Fetch cache for your species (once)
+vep_install -a cf -s homo_sapiens -y GRCh38
+
+# Annotate your VCF
+vep \
+  --cache --assembly GRCh38 \
+  --vcf --compress_output bgzip \
+  --input_file filtered.vcf.gz \
+  --output_file annotated.vep.vcf.gz \
+  --fields "Consequence,SYMBOL,IMPACT,Protein_position" \
+  --fork 4
+
+# Index
+tabix -p vcf annotated.vep.vcf.gz
+```
+- **Output:** Adds a `CSQ=` field to INFO.  
+  **Example:**
+  ```vcf
+  #CHROM  POS     REF  ALT  …  INFO
+  1       879317  G    A    …  CSQ=A|missense_variant|MODERATE|TP53|…
+```
