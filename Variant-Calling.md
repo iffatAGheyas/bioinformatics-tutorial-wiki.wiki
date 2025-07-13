@@ -23,7 +23,7 @@
   - Variant Quality Score Recalibration (VQSR) in GATK  
   - Filtering by functional impact
 
-- **Annotation & Enrichment**  
+- [**Annotation & Enrichment**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Annotation-and-Enrichment)  
   - SnpEff / VEP for effect prediction  
   - Adding population frequency and clinical data
 
