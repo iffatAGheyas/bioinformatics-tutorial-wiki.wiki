@@ -32,15 +32,15 @@
   - Intersection & differences (`bcftools isec`)  
   - Concordance metrics
 
-- **Population‐Level Analyses**  
+- [**Population‐Level Analyses**]((https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Population-Level-Analyses)   
   - Allele frequency spectrum (`vcftools --freq`)  
   - Linkage disequilibrium (`vcftools --geno-r2`)
 
-- [**VCF Visualization**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Population-Level-Analyses)  
+- [**VCF Visualization**]() 
   - Loading VCF tracks in IGV  
   - Plotting variant density or impact in R
 
-- **Hands‐On Exercise**  
+- [**Hands‐On Exercise**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Hands%E2%80%90On-Exercise)  
   1. Call SNPs and indels on your assembled/simulated dataset  
   2. Convert, filter & index the VCF  
   3. Annotate with SnpEff and summarize key variant metrics  
