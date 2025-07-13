@@ -36,7 +36,7 @@
   - Allele frequency spectrum (`vcftools --freq`)  
   - Linkage disequilibrium (`vcftools --geno-r2`)
 
-- **VCF Visualization**  
+- [**VCF Visualization**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Population-Level-Analyses)  
   - Loading VCF tracks in IGV  
   - Plotting variant density or impact in R
 
