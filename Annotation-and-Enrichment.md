@@ -86,3 +86,71 @@ Prepare a simple TSV:
 1        879450  .    0.0008
 
 ```
+```bash
+bcftools annotate \
+  -a my_freq.tsv \
+  -c CHROM,POS,ID,AF \
+  with_gnomad.vcf.gz \
+| bgzip -c > with_customAF.vcf.gz
+tabix -p vcf with_customAF.vcf.gz
+
+```
+## 3. Clinical Annotation
+
+### 3.1 ClinVar
+```bash
+# Download ClinVar VCF (sites‐only)
+#   clinvar.vcf.gz
+
+# Annotate clinical significance & phenotype
+bcftools annotate \
+  -a clinvar.vcf.gz \
+  -c INFO/CLNSIG,INFO/CLNDBN \
+  with_customAF.vcf.gz \
+| bgzip -c > with_clinvar.vcf.gz
+tabix -p vcf with_clinvar.vcf.gz
+
+```
+- **Output:** INFO now contains `CLNSIG` (e.g. “Pathogenic”) and `CLNDBN` (disease name)  
+  **Example:**
+  ```objectivec
+…;AF=0.0021;CLNSIG=Likely_pathogenic;CLNDBN="BRCA1;Breast cancer";…
+
+```
+### 3.2 COSMIC (Cancer Mutations)
+```bash
+# Download COSMIC mutation VCF
+#   cosmic.vcf.gz
+
+bcftools annotate \
+  -a cosmic.vcf.gz \
+  -c INFO/MAF \
+  with_clinvar.vcf.gz \
+| bgzip -c > enriched.vcf.gz
+tabix -p vcf enriched.vcf.gz
+
+```
+- **Output:** Adds `MAF=<mutation-frequency-in-COSMIC>`
+
+## 4. Final VCF & Downstream
+
+1. **Load** `enriched.vcf.gz` into IGV, UCSC Genome Browser, etc.  
+2. **Export** selected columns to TSV for R/Python:
+
+```bash
+bcftools query \
+  -f '%CHROM\t%POS\t%REF\t%ALT\t%AF\t%CLNSIG\t%ANN\n' \
+  enriched.vcf.gz \
+  > final_annotation.tsv
+
+```
+3. **Visualize **(e.g. allele‐freq histograms, variant counts per gene) in R or Python.
+
+# Required Tools & Libraries
+
+- **SnpEff** (effect prediction)  
+- **VEP** (deep consequence annotation)  
+- **bcftools** (VCF annotate/query/index)  
+- **tabix/bgzip** (VCF compression & indexing)  
+- **ClinVar, gnomAD, COSMIC** (public annotation VCFs)  
+- **R** or **Python** (for downstream stats & plots)  
