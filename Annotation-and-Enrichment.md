@@ -52,3 +52,37 @@ tabix -p vcf annotated.vep.vcf.gz
   #CHROM  POS     REF  ALT  …  INFO
   1       879317  G    A    …  CSQ=A|missense_variant|MODERATE|TP53|…
 ```
+## 2. Population-Frequency Annotation
+
+### 2.1 Public Databases (gnomAD / 1000 Genomes)
+
+```bash
+# Download or point to a sites‐only VCF with AF info:
+#   gnomad.genomes.r3.1.sites.vcf.gz
+
+# Annotate
+bcftools annotate \
+  -a gnomad.genomes.r3.1.sites.vcf.gz \
+  -c INFO/AF \
+  annotated.snpeff.vcf.gz \
+| bgzip -c > with_gnomad.vcf.gz
+
+# Re‐index
+tabix -p vcf with_gnomad.vcf.gz
+```
+- **Output:** INFO now contains `AF=<allele-frequency>`  
+  **Example:** 
+```bash
+…;ANN=…;AF=0.0021;…
+
+```
+### 2.2 Custom Frequency Table
+
+Prepare a simple TSV:
+
+```tsv
+#CHROM  POS    ID    AF
+1        879317  .    0.0054
+1        879450  .    0.0008
+
+```
