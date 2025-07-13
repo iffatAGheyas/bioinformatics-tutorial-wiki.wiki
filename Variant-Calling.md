@@ -27,7 +27,7 @@
   - SnpEff / VEP for effect prediction  
   - Adding population frequency and clinical data
 
-- **Merging & Comparing VCFs**  
+- [**Merging & Comparing VCFs**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Merging-and-Comparing-VCFs)  
   - Multi‐sample merging (`bcftools merge`)  
   - Intersection & differences (`bcftools isec`)  
   - Concordance metrics
