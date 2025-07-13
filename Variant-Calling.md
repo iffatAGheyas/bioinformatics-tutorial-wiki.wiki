@@ -18,7 +18,7 @@
   - Sort & index (`bcftools sort`, `bcftools index`)  
   - Summary stats (`bcftools stats`, `vcftools --freq`)
 
-- **Variant Filtering Strategies**  
+- [**Variant Filtering Strategies**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Variant-Filtering-Strategies)  
   - Hard filters by QUAL, DP, MQ, etc.  
   - Variant Quality Score Recalibration (VQSR) in GATK  
   - Filtering by functional impact
