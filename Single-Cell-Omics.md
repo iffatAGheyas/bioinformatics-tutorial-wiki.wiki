@@ -4,7 +4,7 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 
 ### What We’ll Cover
 
-#### Data Types & Formats
+#### [Data Types & Formats](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Data-Types-and-Formats)
 - 10x Genomics Chromium (Cell Ranger matrices)  
 - Smart-seq2 (full-length)  
 - UMI vs. non-UMI protocols  
