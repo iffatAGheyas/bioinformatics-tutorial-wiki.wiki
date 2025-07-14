@@ -67,7 +67,7 @@ read_distribution.py \
 ### 4.5.3 Qualimap RNA-seq Module
 
 1. **Run Qualimap**  
-   ```bash
+```bash
    mkdir -p qc/qualimap/SampleA
    qualimap rnaseq \
      -bam align/star/SampleA.Aligned.sortedByCoord.out.bam \
