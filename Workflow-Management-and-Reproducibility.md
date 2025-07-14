@@ -47,7 +47,7 @@ rule trim:
         "cutadapt -q 20 -o {output.r1} -p {output.r2} {input.r1} {input.r2}"
 
 # … additional rules for alignment, quantification, etc. …
-
+```
 **Example** config.yaml:
 ```yaml
 samples:
