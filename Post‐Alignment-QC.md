@@ -33,7 +33,6 @@ geneBody_coverage.py \
 
 ---
 
-### 4.5.2 RSeQC Analyses (continued)
 
 #### 3. Inner Distance (Insert Size)
 
@@ -52,7 +51,6 @@ inner_distance.py \
 
 ---
 
-#### 4.5.2 RSeQC Analyses (continued)
 
 4. **Read Distribution**
 
