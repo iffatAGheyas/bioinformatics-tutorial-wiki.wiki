@@ -1,7 +1,7 @@
 Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FASTQ to a gene-level count matrix:
 ### RNA-Seq Pipeline
 
-1. **Experimental Design & Metadata**  
+1. [**Experimental Design & Metadata**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Experimental-Design-and-Metadata)  
    – Sample grouping, replicates, batch considerations  
 2. **Data Organization & Download**  
    – Directory structure, SRA/ENA fetch (e.g. `fasterq-dump`)  
