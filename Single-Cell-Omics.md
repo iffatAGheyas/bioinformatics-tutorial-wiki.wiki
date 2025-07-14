@@ -13,12 +13,12 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - Demultiplexing & alignment (Cell Ranger, STARsolo)  
 - Generating gene × cell count matrices  
 
-#### Quality Filtering
+#### [Quality Filtering](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Quality-Filtering)
 - Remove low-quality cells (min genes, UMI counts)  
 - Filter out genes expressed in few cells  
 - Mitochondrial / ribosomal content checks  
 
-#### Normalization & Feature Selection
+#### [Normalization & Feature Selection]()
 - Library-size normalization (CPM, log1p)  
 - SCTransform (Seurat) or scran’s deconvolution  
 - Identify highly variable genes (HVGs)  
