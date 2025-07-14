@@ -19,7 +19,7 @@ Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FAS
 7. [**Quantification & Count Matrix Generation**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Quantification-and-Count-Matrix-Generation)  
    – featureCounts or HTSeq-count for aligned BAMs  
    – tximport for transcript‐to‐gene summarization  
-8. **Normalization & Exploratory Analysis**  
+8. [**Normalization & Exploratory Analysis**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Normalization-and-Exploratory-Analysis)  
    – TPM/CPM calculation  
    – PCA, hierarchical clustering  
 9. **Workflow Management & Reproducibility**  
