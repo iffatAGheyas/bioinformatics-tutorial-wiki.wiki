@@ -9,7 +9,7 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - Smart-seq2 (full-length)  
 - UMI vs. non-UMI protocols  
 
-#### Preprocessing & QC
+#### [Preprocessing & QC](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Preprocessing-and-QC)
 - Demultiplexing & alignment (Cell Ranger, STARsolo)  
 - Generating gene × cell count matrices  
 
