@@ -39,4 +39,36 @@ pdbl.retrieve_pdb_file("1A3N", pdir="structures", file_format="pdb")
 
 ```
 **A) PyMOL Basics**
+
+
 Open PyMOL and in the prompt:
+```bash
+# 1) Load your structure
+load structures/1A3N.pdb
+
+# 2) Display cartoon for all chains
+hide everything
+show cartoon, all
+
+# 3) Color by chain
+color slate, chain A
+color salmon, chain B
+
+# 4) Highlight heme ligand
+select heme, resn HEM
+show sticks, heme
+color yellow, heme
+
+# 5) Set background & ray-trace
+bg_color white
+set ray_trace_mode, 1
+ray 800,600
+png ../figures/hemoglobin.png, dpi=300
+
+```
+**B) UCSF ChimeraX Snippet**
+
+
+In the ChimeraX command line:
+
+
