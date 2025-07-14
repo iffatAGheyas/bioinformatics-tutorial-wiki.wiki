@@ -39,7 +39,7 @@
    – Beta diversity (Bray–Curtis, UniFrac; PCoA, NMDS)  
    – Differential abundance (ANCOM, DESeq2 on counts)  
 
-9. **MAG Quality & Annotation**  
+9. [**MAG Quality & Annotation**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/MAG-Quality-and-Annotation)  
    – CheckM completeness/contamination  
    – BUSCO for single-copy orthologs  
    – Prokka for genome annotation  
