@@ -6,11 +6,11 @@
    – Marker-gene (16S/ITS) vs. shotgun approaches  
    – Study design considerations (replicates, depth, controls)  
 
-2. **Data Types & Sequencing**  
+2. [**Data Types & Sequencing**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Data-Types%E2%80%90Metagenomics)  
    – 16S rRNA amplicon (V4, V3–V4 regions)  
    – Shotgun metagenomics (short‐ and long‐reads)  
 
-3. **Raw Read Quality Control**  
+3. [**Raw Read Quality Control**]()  
    – Demultiplexing & adapter trimming  
    – Quality filtering (FastQC, MultiQC, cutadapt)  
 
