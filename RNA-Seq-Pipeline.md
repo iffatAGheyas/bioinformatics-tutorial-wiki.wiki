@@ -10,7 +10,7 @@ Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FAS
    – Aggregation with MultiQC  
 4. [**Adapter & Quality Trimming**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Adapter-and-Quality-Trimming)  
    – Cutadapt or Trimmomatic usage  
-5. **Read Alignment or Pseudo-alignment**  
+5. [**Read Alignment or Pseudo-alignment**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Read-Alignment-or-Pseudo%E2%80%90alignment)  
    - **Genome-based**: STAR or HISAT2  
    - **Alignment-free**: Salmon or Kallisto  
 6. **Post-Alignment QC**  
