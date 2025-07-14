@@ -10,11 +10,11 @@
    – 16S rRNA amplicon (V4, V3–V4 regions)  
    – Shotgun metagenomics (short‐ and long‐reads)  
 
-3. [**Raw Read Quality Control**]()  
+3. [**Raw Read Quality Control**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Raw-Read-Quality-Control%E2%80%90Metagenomics)  
    – Demultiplexing & adapter trimming  
    – Quality filtering (FastQC, MultiQC, cutadapt)  
 
-4. **16S/ITS Amplicon Analysis**  
+4. [**16S/ITS Amplicon Analysis**](Amplicon Analysis)  
    – DADA2 (error correction & ASV inference)  
    – QIIME2 pipeline (plugin ecosystem)  
    – Taxonomy assignment (SILVA, Greengenes)  
