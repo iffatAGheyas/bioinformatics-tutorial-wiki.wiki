@@ -57,4 +57,4 @@ samples:
 reference: "ref/genome.fa"
 gtf:       "ref/annotations.gtf"
 ```
-### - Run the workflow:
+- #### Run the workflow:
