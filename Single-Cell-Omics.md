@@ -18,7 +18,7 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - Filter out genes expressed in few cells  
 - Mitochondrial / ribosomal content checks  
 
-#### [Normalization & Feature Selection]()
+#### [Normalization & Feature Selection](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Normalization-and-Feature-Selection)
 - Library-size normalization (CPM, log1p)  
 - SCTransform (Seurat) or scran’s deconvolution  
 - Identify highly variable genes (HVGs)  
