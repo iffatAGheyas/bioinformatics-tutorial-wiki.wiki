@@ -16,7 +16,7 @@ Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FAS
 6. [**Post-Alignment QC**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Post%E2%80%90Alignment-QC)  
    – RSeQC (e.g. gene-body coverage, inner distance)  
    – Qualimap RNA-seq module  
-7. **Quantification & Count Matrix Generation**  
+7. [**Quantification & Count Matrix Generation**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Quantification-and-Count-Matrix-Generation)  
    – featureCounts or HTSeq-count for aligned BAMs  
    – tximport for transcript‐to‐gene summarization  
 8. **Normalization & Exploratory Analysis**  
