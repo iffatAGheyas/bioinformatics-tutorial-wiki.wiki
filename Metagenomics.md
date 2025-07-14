@@ -2,7 +2,7 @@
 
 **In this module we will cover:**
 
-1. **Overview & Experimental Design**  
+1. [**Overview & Experimental Design**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Overview%E2%80%90Metagenomics)  
    – Marker-gene (16S/ITS) vs. shotgun approaches  
    – Study design considerations (replicates, depth, controls)  
 
