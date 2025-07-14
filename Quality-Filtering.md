@@ -51,3 +51,37 @@ adata = adata[adata.obs.pct_counts_mt < 10, :]
 # 3) Filter genes
 sc.pp.filter_genes(adata, min_cells=3)
 ```
+**Seurat (R)**
+```r
+library(Seurat)
+
+# 1) Compute percent mitochondrial & ribosomal
+seurat_obj[["percent.mt"]] <- PercentageFeatureSet(
+  seurat_obj, pattern = "^MT-"
+)
+seurat_obj[["percent.ribo"]] <- PercentageFeatureSet(
+  seurat_obj, pattern = "^RPS|^RPL"
+)
+
+# 2) Visualize QC metrics
+VlnPlot(seurat_obj, c("nFeature_RNA","nCount_RNA","percent.mt"), ncol=3)
+
+# 3) Subset cells
+seurat_obj <- subset(
+  seurat_obj,
+  subset = nFeature_RNA > 300 &
+           nCount_RNA > 1000 &
+           percent.mt < 10
+)
+
+# 4) Filter genes (optional, often done automatically in downstream steps)
+counts <- GetAssayData(seurat_obj, slot="counts")
+keep_genes <- rowSums(counts > 0) >= 3
+seurat_obj <- subset(seurat_obj, features = names(keep_genes[keep_genes]))
+
+```
+#### Tips
+
+- Choose thresholds based on your data’s distributions (inspect violin or scatter plots).  
+- Save pre- and post-filtering cell/gene counts for your methods report.  
+- Be cautious with very strict cutoffs—over-filtering can remove rare cell types.  
