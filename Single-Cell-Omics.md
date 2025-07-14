@@ -33,7 +33,7 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - Find markers per cluster  
 - Wilcoxon, MAST tests  
 
-#### Trajectory & Pseudotime Analysis
+#### [Trajectory & Pseudotime Analysis](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Trajectory-and-Pseudotime-Analysis)
 - Monocle 3, Slingshot, scVelo (RNA velocity)  
 
 #### Multi-Omics & Batch Integration
