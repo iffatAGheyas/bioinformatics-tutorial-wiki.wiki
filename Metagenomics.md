@@ -29,7 +29,7 @@
    – Binning: MetaBAT2, MaxBin2, CONCOCT  
    – Refinement & dereplication (DASTool, dRep)  
 
-7. **Functional Profiling**  
+7. [**Functional Profiling**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Functional-Profiling)  
    – HUMAnN3 (pathway abundance)  
    – eggNOG-mapper (orthology annotation)  
    – MG-RAST overview  
