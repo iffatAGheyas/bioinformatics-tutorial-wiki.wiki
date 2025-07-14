@@ -28,7 +28,7 @@ This wiki provides a step-by-step guide from environment setup through advanced 
 - [Variant Calling & VCF Processing](Variant-Calling)
 
 ### 4. Transcriptomics
-- [RNA-Seq Pipeline](RNA-Seq-Pipeline)
+- [RNA-Seq Pipeline](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/RNA-Seq-Pipeline)
 - [Differential Expression](Differential-Expression)
 - [Functional Enrichment](Functional-Enrichment)
 
