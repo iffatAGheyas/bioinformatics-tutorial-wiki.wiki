@@ -13,7 +13,7 @@ Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FAS
 5. [**Read Alignment or Pseudo-alignment**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Read-Alignment-or-Pseudo%E2%80%90alignment)  
    - **Genome-based**: STAR or HISAT2  
    - **Alignment-free**: Salmon or Kallisto  
-6. **Post-Alignment QC**  
+6. [**Post-Alignment QC**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Post%E2%80%90Alignment-QC)  
    – RSeQC (e.g. gene-body coverage, inner distance)  
    – Qualimap RNA-seq module  
 7. **Quantification & Count Matrix Generation**  
