@@ -23,7 +23,7 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - SCTransform (Seurat) or scran’s deconvolution  
 - Identify highly variable genes (HVGs)  
 
-#### Dimensionality Reduction & Clustering
+#### [Dimensionality Reduction & Clustering](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Dimension-Reduction-and-Clustering)
 - PCA on HVGs  
 - Neighborhood graph (k-NN)  
 - UMAP / t-SNE visualization  
