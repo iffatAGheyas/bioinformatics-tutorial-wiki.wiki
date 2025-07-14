@@ -60,13 +60,8 @@ Different metagenomic approaches generate distinct data modalities—understandi
 
 - **Typical file layout**:  
 
-Bioinformatics/
-├─ raw_reads/
-│ ├─ SampleA_R1.fastq.gz
-│ ├─ SampleA_R2.fastq.gz # Illumina
-│ ├─ SampleB.fastq.gz # Nanopore
-└─ ref/
-└─ databases/ # e.g. Kraken2 DB, SILVA/Greengenes
+<img width="1080" height="510" alt="image" src="https://github.com/user-attachments/assets/2d53e97e-c9cc-4f87-b3d7-17b25620e62c" />
+
 
 
 > **Key takeaway:**  
