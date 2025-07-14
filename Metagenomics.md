@@ -24,7 +24,7 @@
    – MetaPhlAn3  
    – Kaiju / Centrifuge  
 
-6. **Metagenomic Assembly & Binning**  
+6. [**Metagenomic Assembly & Binning**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Metagenomic-Assembly-&-Binning)  
    – Assemblers: MEGAHIT, metaSPAdes  
    – Binning: MetaBAT2, MaxBin2, CONCOCT  
    – Refinement & dereplication (DASTool, dRep)  
