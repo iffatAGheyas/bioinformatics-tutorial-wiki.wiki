@@ -3,7 +3,7 @@ Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FAS
 
 1. [**Experimental Design & Metadata**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Experimental-Design-and-Metadata)  
    – Sample grouping, replicates, batch considerations  
-2. **Data Organization & Download**  
+2. [**Data Organization & Download**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Data-Organization-and-Download)  
    – Directory structure, SRA/ENA fetch (e.g. `fasterq-dump`)  
 3. **Raw Read Quality Control**  
    – FastQC reports  
