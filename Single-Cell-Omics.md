@@ -36,12 +36,12 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 #### [Trajectory & Pseudotime Analysis](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Trajectory-and-Pseudotime-Analysis)
 - Monocle 3, Slingshot, scVelo (RNA velocity)  
 
-#### Multi-Omics & Batch Integration
+#### [Multi-Omics & Batch Integration](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Multi%E2%80%90Omics-and-Batch-Integration)
 - CITE-seq (protein + RNA)  
 - Batch correction (Harmony, Seurat IntegrateData)  
 - Multi-ome integration (MOFA2, Seurat WNN)  
 
-#### Visualization
+#### [Visualization]()
 - Feature plots, dot plots, heatmaps  
 - Trajectory / velocity streamlines  
 
