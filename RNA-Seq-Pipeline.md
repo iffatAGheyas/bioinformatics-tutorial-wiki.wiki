@@ -22,7 +22,7 @@ Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FAS
 8. [**Normalization & Exploratory Analysis**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Normalization-and-Exploratory-Analysis)  
    – TPM/CPM calculation  
    – PCA, hierarchical clustering  
-9. **Workflow Management & Reproducibility**  
+9. [**Workflow Management & Reproducibility**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Workflow-Management-and-Reproducibility)  
    – Snakemake or Nextflow pipeline templates  
    – Containerization (Docker/Singularity)  
 This roadmap will guide our hands-on examples, code snippets, and recommended tools for each step.
