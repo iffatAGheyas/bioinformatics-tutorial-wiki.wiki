@@ -71,4 +71,58 @@ png ../figures/hemoglobin.png, dpi=300
 
 In the ChimeraX command line:
 
+```cxc
+# 1) Open PDB
+open 1A3N
 
+# 2) Cartoon representation, color by chain
+represent cartoon
+color chain rainbow
+
+# 3) Show surface for chain A
+select :.A
+surface sel
+
+# 4) Label active‐site residues (example: HIS 87)
+label :87.A
+
+# 5) Save high-res image
+copy file ../figures/hemoglobin_chimerax.png width 1200 height 800 supersample 3
+
+```
+**C) Jupyter Notebook with NGLView**
+
+```python
+import nglview as nv
+from Bio.PDB import PDBList
+
+# 1) Fetch PDB (if not already)
+pdbl = PDBList()
+pdbl.retrieve_pdb_file("1A3N", pdir=".", file_format="pdb")
+
+# 2) Load in NGLView
+view = nv.show_file("pdb1a3n.ent")  # filename may be pdb1a3n.ent
+view.clear_representations()
+view.add_cartoon(color='chainid')
+view.add_ball_and_stick(selection='resname HEM', color='yellow')
+view.add_surface(selection='protein', opacity=0.3)
+view
+
+```
+#### Visualization Tips
+
+- **Color by property:**
+  - Secondary structure (`color ss` in PyMOL)  
+  - B-factor (`spectrum b, blue_white_red`)  
+  - Conservation or electrostatics (via APBS plugin)  
+
+- **Focus on regions:**
+  - Use `zoom <selection>, level=<distance>` in PyMOL  
+  - In NGLView: `view.center(selection='…')`  
+
+- **Export high-quality graphics:**
+  - PyMOL: `ray width,height`, then `png`  
+  - ChimeraX: `copy file` with supersampling  
+
+> **Next:**  
+> We’ll conclude this module with **Structure Prediction (AlphaFold)**—using pre-computed models or running local inference.  
