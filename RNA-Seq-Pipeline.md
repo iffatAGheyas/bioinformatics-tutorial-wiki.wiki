@@ -8,7 +8,7 @@ Under **RNA-Seq Pipeline** we’ll cover each major processing step from raw FAS
 3. [**Raw Read Quality Control**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Raw-Read-Quality-Control)  
    – FastQC reports  
    – Aggregation with MultiQC  
-4. **Adapter & Quality Trimming**  
+4. [**Adapter & Quality Trimming**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Adapter-and-Quality-Trimming)  
    – Cutadapt or Trimmomatic usage  
 5. **Read Alignment or Pseudo-alignment**  
    - **Genome-based**: STAR or HISAT2  
