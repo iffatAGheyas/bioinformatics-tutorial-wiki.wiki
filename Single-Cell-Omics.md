@@ -45,7 +45,7 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - Feature plots, dot plots, heatmaps  
 - Trajectory / velocity streamlines  
 
-#### Simulation & Benchmarking (Optional)
+#### [Simulation & Benchmarking (Optional)](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Simulation-and-Benchmarking-(Optional)-%E2%80%90-Splatter-(R)---%E2%80%90-dyngen-(Python))
 - Splatter (R)  
 - dyngen (Python)   (Optional)
 - Splatter (R)  
