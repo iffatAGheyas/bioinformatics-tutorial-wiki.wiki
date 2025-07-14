@@ -41,10 +41,12 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - Batch correction (Harmony, Seurat IntegrateData)  
 - Multi-ome integration (MOFA2, Seurat WNN)  
 
-#### [Visualization]()
+#### [Visualization](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Visualization:-Single-Cell-Omics)
 - Feature plots, dot plots, heatmaps  
 - Trajectory / velocity streamlines  
 
 #### Simulation & Benchmarking (Optional)
+- Splatter (R)  
+- dyngen (Python)   (Optional)
 - Splatter (R)  
 - dyngen (Python)  
