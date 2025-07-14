@@ -92,3 +92,5 @@ adata = sc.read_10x_mtx(
 - **Gene count per cell:** `nFeature_RNA` (Seurat) or `adata.obs['n_genes']` (Scanpy)  
 - **UMI count per cell:** `nCount_RNA` or `adata.obs['n_counts']`  
 - **Mitochondrial fraction:** percentage of reads mapping to mitochondrial genes  
+
+Use these metrics to filter out low-quality cells before downstream analysis.
