@@ -42,7 +42,7 @@ plot_cells(
 - A UMAP coloured by pseudotime (0 → max)  
 - Trajectory graph connecting cell states  
 
-#### B. Slingshot (R)
+### B. Slingshot (R)
 
 ##### Installation
 ```r
@@ -70,14 +70,53 @@ library(scater)
 plotUMAP(sce, colour_by = pt[,1], size=1)  # lineage 1
 
 ```
-#### 6.1.7 Trajectory & Pseudotime Analysis
+**Output:**
+- Matrix of pseudotime values (`slingPseudotime`).
+- Lineages overlaid on embedding.
 
-##### B. Slingshot (R)
+### C. scVelo (Python)
 
-**Installation**  
-```r
-# install from Bioconductor
-if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-BiocManager::install("slingshot")
+Installation  
+```bash
+conda install -c bioconda scvelo
 ```
+**Basic Workflow**
+```python
+import scvelo as scv
+import scanpy as sc
+
+# 1) Load AnnData (with spliced/unspliced layers)
+adata = scv.read("data/my_loom.loom", cache=True)
+
+# 2) Preprocess
+scv.pp.filter_and_normalize(adata, min_shared_counts=20, n_top_genes=2000)
+scv.pp.moments(adata, n_pcs=30, n_neighbors=30)
+
+# 3) Estimate velocities
+scv.tl.velocity(adata, mode='stochastic')
+scv.tl.velocity_graph(adata)
+
+# 4) Embedding & velocity stream
+scv.tl.umap(adata)
+scv.pl.velocity_embedding_grid(adata, basis='umap', arrow_length=3, arrow_size=1)
+
+# 5) Compute pseudotime
+scv.tl.recover_latent_time(adata)
+scv.pl.scatter(adata, color='latent_time', cmap='gnuplot')
+
+```
+**Output:**
+
+- Velocity streamlines on UMAP (arrows pointing toward future states).
+
+- adata.obs['latent_time']: per‐cell pseudotime estimate.
+
+#### Tips & Best Practices
+
+- Choose your starting/root cell or cluster carefully (e.g. known progenitor markers).  
+- Compare multiple methods (Monocle vs. Slingshot vs. Velocity) for consistency.  
+- Visualize gene expression dynamics along pseudotime (e.g. heatmaps of top dynamic genes).  
+- Validate trajectories with known lineage markers or experimental time courses.  
+
+
+
