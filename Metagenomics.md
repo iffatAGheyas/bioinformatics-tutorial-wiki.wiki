@@ -51,4 +51,3 @@
 
 ---
 
-> Next: we’ll start with **6.2.1 Overview & Experimental Design**, defining marker-gene vs. shotgun approaches and key design parameters.  
