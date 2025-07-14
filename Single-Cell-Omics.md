@@ -29,7 +29,7 @@ Single-cell technologies let us profile gene expression (and other modalities) a
 - UMAP / t-SNE visualization  
 - Leiden / Louvain clustering  
 
-#### Marker Detection & Differential Expression
+#### [Marker Detection & Differential Expression](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Marker-Detection-and-Differential-Expression)
 - Find markers per cluster  
 - Wilcoxon, MAST tests  
 
