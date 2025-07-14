@@ -160,4 +160,5 @@ cut -f2,3 kaiju_out/sampleA.kaiju.summary.tsv \
   | ktImportTaxonomy -o kaiju_out/sampleA.krona.html -
 
 ```
+- **R phyloseq**: import Bracken or MetaPhlAn tables for diversity analyses.
 
