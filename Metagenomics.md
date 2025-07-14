@@ -19,7 +19,7 @@
    – QIIME2 pipeline (plugin ecosystem)  
    – Taxonomy assignment (SILVA, Greengenes)  
 
-5. **Shotgun Taxonomic Profiling**  
+5. [**Shotgun Taxonomic Profiling**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Shotgun-Taxonomic-Profiling)  
    – Kraken2 / Bracken  
    – MetaPhlAn3  
    – Kaiju / Centrifuge  
