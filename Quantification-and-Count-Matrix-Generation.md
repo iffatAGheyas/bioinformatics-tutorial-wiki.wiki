@@ -29,5 +29,5 @@ featureCounts \
 #Geneid      Chr   Start   End     Strand  Length  SampleA  SampleB  SampleC
 ENSG000001   1     11869   14409   +       2530    123      98       110
 ENSG000002   1     14404   29570   –       15166   456      512      490
-…  
+```
 - A summary line reporting total reads, assigned, unassigned, etc.
