@@ -34,7 +34,7 @@
    – eggNOG-mapper (orthology annotation)  
    – MG-RAST overview  
 
-8. **Diversity & Statistical Analysis**  
+8. [**Diversity & Statistical Analysis**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Diversity-and-Statistical-Analysis)  
    – Alpha diversity (Shannon, Simpson)  
    – Beta diversity (Bray–Curtis, UniFrac; PCoA, NMDS)  
    – Differential abundance (ANCOM, DESeq2 on counts)  
