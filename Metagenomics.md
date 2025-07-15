@@ -44,7 +44,7 @@
    – BUSCO for single-copy orthologs  
    – Prokka for genome annotation  
 
-10. **Visualization & Reporting**  
+10. [**Visualization & Reporting**](https://github.com/iffatAGheyas/bioinformatics-tutorial-wiki/wiki/Visualization-and-Reporting)  
     – Krona interactive plots  
     – phyloseq (R) heat trees & barplots  
     – Combined dashboards (MicrobiomeAnalyst)  
